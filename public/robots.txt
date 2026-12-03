@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anudeepgalipelli.github.io/dr.Gautam.vercel2/sitemap.xml

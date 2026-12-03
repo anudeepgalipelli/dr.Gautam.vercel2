@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Sans Telugu", ui-serif, Georgia, serif;
+  --font-telugu: "Noto Sans Telugu", "Manrope", sans-serif;
+
+  --color-ink: #0d2f3a;
+  --color-muted: #4f6872;
+  --color-navy: #0d3b4f;
+  --color-pine-950: #062b2d;
+  --color-pine-900: #0b4a4d;
+  --color-pine-700: #11696b;
+  --color-pine-500: #1f9a94;
+  --color-pine-200: #bfe3de;
+  --color-pine-100: #dff1ee;
+  --color-pine-50: #eff8f6;
+  --color-flame: #0e7f7c;
+  --color-flame-600: #0a6563;
+  --color-sand: #f3f8f8;
+  --color-sand-200: #dbe8e8;
+  --color-cream: #fbf7f0;
+  --color-cream-200: #f7f1e6;
+  --color-gold: #c39a55;
+  --color-gold-200: #e8d9bd;
+  --color-emerald-deep: #0b3a34;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--color-cream);
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pine-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.bg-dots {
+  background-image: radial-gradient(#11696b24 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-hero-glow {
+  background-image:
+    radial-gradient(56rem 32rem at 85% 20%, #dff1eeb8, transparent 62%),
+    radial-gradient(40rem 26rem at 10% 10%, #eff8f6, transparent 60%);
+}

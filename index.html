@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <title>Dr Gautam Gorityala | General Physician &amp; Diabetologist | Hyderabad</title>
+    <meta
+      name="description"
+      content="Dr Gautam Gorityala, MBBS, DNB (General Medicine), Fellowship in Diabetology — Consultant Physician &amp; Diabetologist at Apollo Hospitals DRDO, Padma Nursing Home Karmanghat and Vaidyalaya Speciality Clinics LB Nagar, Hyderabad. Diabetes, thyroid, BP, asthma, COPD, infections and geriatric care. Mon–Sat at three locations. Call +91 93461 76484."
+    />
+    <link rel="canonical" href="https://anudeepgalipelli.github.io/dr.Gautam.vercel2/" />
+    <meta property="og:title" content="Dr Gautam Gorityala | General Physician &amp; Diabetologist | Hyderabad" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anudeepgalipelli.github.io/dr.Gautam.vercel2/" />
+    <meta name="theme-color" content="#0d3b4f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Physician",
+        "name": "Dr. Gautam Gorityala",
+        "url": "https://anudeepgalipelli.github.io/dr.Gautam.vercel2/",
+        "telephone": "+91-93461-76484",
+        "email": "drgautamgorityala@gmail.com",
+        "description": "General Physician & Diabetologist in Hyderabad. MBBS, DNB (General Medicine), CCEBDM, CCIGC, NHCA certified in infection control.",
+        "medicalSpecialty": [
+          "https://schema.org/PrimaryCare",
+          "https://schema.org/Endocrine",
+          "https://schema.org/Geriatric",
+          "https://schema.org/InfectiousDisease"
+        ],
+        "hasCredential": [
+          "MBBS",
+          "DNB (General Medicine)",
+          "Fellowship in Diabetology",
+          "CCEBDM",
+          "CCIGC",
+          "NHCA Certification in Infection Control"
+        ],
+        "alumniOf": [
+          "Rajiv Gandhi Institute of Medical Sciences (RIMS), Adilabad",
+          "Yashoda Super Speciality Hospital, Malakpet"
+        ],
+        "areaServed": "Hyderabad",
+        "location": [
+          {
+            "@type": "MedicalClinic",
+            "name": "Padma Nursing Home",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Karmanghat, Hyderabad",
+              "addressRegion": "Telangana",
+              "addressCountry": "IN"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:30",
+                "closes": "10:30"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "17:30",
+                "closes": "19:00"
+              }
+            ]
+          },
+          {
+            "@type": "MedicalClinic",
+            "name": "Vaidyalaya Speciality Clinics",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "L.B. Nagar, Hyderabad",
+              "addressRegion": "Telangana",
+              "addressCountry": "IN"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "10:30",
+                "closes": "11:30"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "19:00",
+                "closes": "21:00"
+              }
+            ]
+          },
+          {
+            "@type": "Hospital",
+            "name": "Apollo Hospitals, DRDO Kanchanbagh",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "1st Floor, Apollo Hospitals",
+              "addressLocality": "DRDO Kanchanbagh, Hyderabad",
+              "addressRegion": "Telangana",
+              "postalCode": "500058",
+              "addressCountry": "IN"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "11:00",
+                "closes": "16:00"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
