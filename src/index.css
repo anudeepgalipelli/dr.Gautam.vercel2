@@ -21,10 +21,8 @@
   --color-sand: #f3f8f8;
   --color-sand-200: #dbe8e8;
   --color-cream: #fbf7f0;
-  --color-cream-200: #f7f1e6;
   --color-gold: #c39a55;
   --color-gold-200: #e8d9bd;
-  --color-emerald-deep: #0b3a34;
 }
 
 html {
@@ -62,13 +60,34 @@ h3 {
   }
 }
 
-.bg-dots {
-  background-image: radial-gradient(#11696b24 1px, transparent 1px);
-  background-size: 22px 22px;
+@keyframes ring-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
 }
 
-.bg-hero-glow {
-  background-image:
-    radial-gradient(56rem 32rem at 85% 20%, #dff1eeb8, transparent 62%),
-    radial-gradient(40rem 26rem at 10% 10%, #eff8f6, transparent 60%);
+.ring-pulse {
+  animation: 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite ring-pulse;
+}
+
+.rule-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.rule-heading::before,
+.rule-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-pine-200);
 }

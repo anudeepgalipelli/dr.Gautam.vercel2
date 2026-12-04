@@ -1,37 +1,39 @@
 import { useState } from 'react';
 import { CLINIC, type FaqItem } from '../data/siteContent';
-import { ChevronDownIcon, PhoneIcon, WhatsAppIcon } from './Icons';
+import { PhoneIcon, WhatsAppIcon } from './Icons';
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="space-y-3">
+    <div className="border-t border-gold/60">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div
-            key={item.number}
-            className="overflow-hidden rounded-2xl border border-sand-200 bg-white transition-colors"
-          >
+          <div key={item.number} className="border-b border-gold/60">
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left md:px-6 md:py-5"
+              className="flex w-full items-center justify-between gap-4 py-6 text-left"
             >
-              <div className="flex items-baseline gap-4">
-                <span className="font-serif text-sm font-semibold text-gold">{item.number}</span>
-                <span className="font-display text-base font-bold text-navy md:text-lg">{item.q}</span>
+              <div className="flex items-baseline gap-6">
+                <span className="font-serif text-sm text-gold">{item.number}</span>
+                <span className="font-serif text-xl font-medium leading-snug text-pine-950 md:text-2xl">{item.q}</span>
               </div>
-              <ChevronDownIcon
-                className={`size-5 shrink-0 text-pine-700 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180' : ''
+              <span
+                aria-hidden="true"
+                className={`grid size-10 shrink-0 place-items-center rounded-full border text-lg font-medium transition-colors ${
+                  isOpen
+                    ? 'border-pine-900 bg-pine-900 text-white'
+                    : 'border-gold text-[#8a6a2f] hover:bg-gold/10'
                 }`}
-              />
+              >
+                {isOpen ? '−' : '+'}
+              </span>
             </button>
             {isOpen && (
-              <div className="border-t border-sand-200/70 px-5 pb-5 pt-4 text-sm leading-relaxed text-muted md:px-6 md:pl-14 md:text-base">
+              <div className="pb-6 pl-10 pr-4 text-base leading-relaxed text-ink/80 md:pl-12">
                 {item.a}
               </div>
             )}
@@ -44,16 +46,15 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
 
 export function NeedAssistanceCard() {
   return (
-    <div className="rounded-2xl border border-sand-200 bg-white p-6 shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)]">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-pine-700">Support</p>
-      <h3 className="mt-2 font-display text-2xl font-bold text-navy">Need Assistance?</h3>
-      <p className="mt-3 text-sm leading-relaxed text-muted">
+    <div className="mt-10 rounded-2xl bg-[#0b3a34] p-7 text-white md:p-8">
+      <p className="font-serif text-2xl md:text-[1.9rem]">Need Assistance?</p>
+      <p className="mt-2 leading-relaxed text-white/80">
         For routine enquiries, call the appointment line or send a message on WhatsApp. In an emergency, go to the nearest emergency department.
       </p>
-      <div className="mt-5 flex flex-col gap-2.5">
+      <div className="mt-6 flex flex-wrap gap-3">
         <a
           href={CLINIC.phoneHref}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-pine-700 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-pine-900"
+          className="inline-flex items-center gap-2.5 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-pine-950 transition-colors hover:bg-white"
         >
           <PhoneIcon className="size-4" />
           <span>{CLINIC.phoneDisplay}</span>
@@ -62,9 +63,9 @@ export function NeedAssistanceCard() {
           href={CLINIC.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1fa855] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#178a45]"
+          className="inline-flex items-center gap-2.5 rounded-full border border-[#d6b475]/50 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
         >
-          <WhatsAppIcon className="size-5" />
+          <WhatsAppIcon className="size-4 text-[#d6b475]" />
           <span>WhatsApp</span>
         </a>
       </div>

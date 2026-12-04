@@ -19,9 +19,119 @@ export function BrandMark({ className = 'size-11', dropletColor = '#5fd3c8' }: {
   );
 }
 
+export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) {
+  return (
+    <svg
+      viewBox="22 8 316 126"
+      aria-hidden="true"
+      className="h-auto w-full"
+      fill="none"
+      stroke="#a8813f"
+      strokeWidth="1"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {/* Left trees */}
+      <circle cx="52" cy="96" r="14" fill="#f4ead8" />
+      <circle cx="42" cy="103" r="10" fill="#f4ead8" />
+      <path d="M52 104v20M42 108v16" />
+      {/* Right trees */}
+      <circle cx="308" cy="96" r="14" fill="#f4ead8" />
+      <circle cx="318" cy="103" r="10" fill="#f4ead8" />
+      <path d="M308 104v20M318 108v16" />
+
+      {variant === 0 && (
+        <>
+          <rect x="74" y="68" width="52" height="56" fill="#fffdf8" />
+          <rect x="126" y="42" width="108" height="82" fill="#fffdf8" />
+          <rect x="234" y="68" width="52" height="56" fill="#fffdf8" />
+          <rect x="120" y="36" width="120" height="6" fill="#f4ead8" />
+          <rect x="70" y="62" width="56" height="6" fill="#f4ead8" />
+          <rect x="234" y="62" width="56" height="6" fill="#f4ead8" />
+          {[138, 160, 182, 204].map((x) => (
+            <g key={x}>
+              <rect x={x} y="52" width="14" height="16" fill="#f4ead8" />
+              <rect x={x} y="76" width="14" height="16" fill="#f4ead8" />
+            </g>
+          ))}
+          {[84, 102, 244, 262].map((x) => (
+            <g key={x}>
+              <rect x={x} y="76" width="12" height="16" fill="#f4ead8" />
+              <rect x={x} y="98" width="12" height="16" fill="#f4ead8" />
+            </g>
+          ))}
+          <rect x="166" y="102" width="28" height="22" fill="#f4ead8" />
+          <path d="M180 102v22" />
+        </>
+      )}
+
+      {variant === 1 && (
+        <>
+          <rect x="72" y="76" width="56" height="48" fill="#fffdf8" />
+          <rect x="128" y="34" width="66" height="90" fill="#fffdf8" />
+          <rect x="194" y="54" width="90" height="70" fill="#fffdf8" />
+          <rect x="124" y="28" width="74" height="6" fill="#f4ead8" />
+          {[138, 156, 174].map((x) => (
+            <g key={x}>
+              <rect x={x} y="42" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="64" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="86" width="11" height="14" fill="#f4ead8" />
+            </g>
+          ))}
+          {[204, 224, 244, 264].map((x) => (
+            <g key={x}>
+              <rect x={x} y="64" width="12" height="14" fill="#f4ead8" />
+              <rect x={x} y="86" width="12" height="14" fill="#f4ead8" />
+            </g>
+          ))}
+          <rect x="82" y="86" width="14" height="16" fill="#f4ead8" />
+          <rect x="104" y="86" width="14" height="16" fill="#f4ead8" />
+          <rect x="150" y="106" width="22" height="18" fill="#f4ead8" />
+        </>
+      )}
+
+      {variant === 2 && (
+        <>
+          <rect x="66" y="58" width="84" height="66" fill="#fffdf8" />
+          <rect x="150" y="34" width="60" height="90" fill="#fffdf8" />
+          <rect x="210" y="52" width="82" height="72" fill="#fffdf8" />
+          <path d="M180 14v12M174 20h12" strokeWidth="2.2" />
+          <rect x="146" y="28" width="68" height="6" fill="#f4ead8" />
+          {[76, 94, 112, 130].map((x) => (
+            <g key={x}>
+              <rect x={x} y="68" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="90" width="11" height="14" fill="#f4ead8" />
+            </g>
+          ))}
+          {[160, 178, 194].map((x) => (
+            <g key={x}>
+              <rect x={x} y="44" width="10" height="14" fill="#f4ead8" />
+              <rect x={x} y="66" width="10" height="14" fill="#f4ead8" />
+            </g>
+          ))}
+          {[220, 238, 256, 274].map((x) => (
+            <g key={x}>
+              <rect x={x} y="64" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="86" width="11" height="14" fill="#f4ead8" />
+            </g>
+          ))}
+          <rect x="168" y="100" width="24" height="24" fill="#f4ead8" />
+          <path d="M180 100v24" />
+        </>
+      )}
+
+      {/* Ground shrubs & baseline */}
+      {Array.from({ length: 19 }).map((_, idx) => (
+        <circle key={idx} cx={68 + idx * 12.5} cy="124" r="4.5" fill="#f4ead8" />
+      ))}
+      <path d="M30 128h300" />
+    </svg>
+  );
+}
+
 export function PhoneIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
   );
@@ -29,7 +139,7 @@ export function PhoneIcon(props: IconProps) {
 
 export function MailIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <rect width="20" height="16" x="2" y="4" rx="2" />
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </svg>
@@ -38,7 +148,7 @@ export function MailIcon(props: IconProps) {
 
 export function MapPinIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
       <circle cx="12" cy="10" r="3" />
     </svg>
@@ -47,16 +157,33 @@ export function MapPinIcon(props: IconProps) {
 
 export function ClockIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <circle cx="12" cy="12" r="10" />
       <polyline points="12 6 12 12 16 14" />
     </svg>
   );
 }
 
+export function SunIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <circle cx="12" cy="13" r="4" />
+      <path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9M3 13h2M19 13h2M4 18h16" />
+    </svg>
+  );
+}
+
+export function MoonIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+}
+
 export function CalendarIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <rect width="18" height="18" x="3" y="4" rx="2" />
       <path d="M16 2v4M8 2v4M3 10h18" />
     </svg>
@@ -65,7 +192,7 @@ export function CalendarIcon(props: IconProps) {
 
 export function ArrowRightIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M5 12h14M13 5l7 7-7 7" />
     </svg>
   );
@@ -73,7 +200,7 @@ export function ArrowRightIcon(props: IconProps) {
 
 export function ArrowUpRightIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M7 17 17 7M7 7h10v10" />
     </svg>
   );
@@ -137,7 +264,7 @@ export function CheckIcon(props: IconProps) {
 
 export function ShieldIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
       <path d="m9 12 2 2 4-4" />
     </svg>
@@ -146,7 +273,7 @@ export function ShieldIcon(props: IconProps) {
 
 export function UsersIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
       <circle cx="9" cy="7" r="4" />
       <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
@@ -156,7 +283,7 @@ export function UsersIcon(props: IconProps) {
 
 export function UserIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <circle cx="12" cy="8" r="4" />
       <path d="M4 20a8 8 0 0 1 16 0" />
     </svg>
@@ -165,7 +292,7 @@ export function UserIcon(props: IconProps) {
 
 export function StethoscopeIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
       <path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4" />
       <circle cx="20" cy="10" r="2" />
@@ -173,9 +300,18 @@ export function StethoscopeIcon(props: IconProps) {
   );
 }
 
+export function SearchPlusIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.35-4.35M11 8v6M8 11h6" />
+    </svg>
+  );
+}
+
 export function DropIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
     </svg>
   );
@@ -183,16 +319,24 @@ export function DropIcon(props: IconProps) {
 
 export function HeartPulseIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
       <path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h6.28" />
     </svg>
   );
 }
 
+export function HeartOutlineIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  );
+}
+
 export function LungsIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M12 3v9m0 0-3 2m3-2 3 2" />
       <path d="M9 9C6.5 9 4 12.2 4 16.5c0 2.5 1.2 4 3 4 1.6 0 2.5-1 2.5-3V12" />
       <path d="M15 9c2.5 0 5 3.2 5 7.5 0 2.5-1.2 4-3 4-1.6 0-2.5-1-2.5-3V12" />
@@ -202,7 +346,7 @@ export function LungsIcon(props: IconProps) {
 
 export function ThermometerIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
     </svg>
   );
@@ -210,7 +354,7 @@ export function ThermometerIcon(props: IconProps) {
 
 export function ScaleIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <rect width="18" height="18" x="3" y="3" rx="3" />
       <path d="M8 10a4 4 0 0 1 8 0l-4 3-4-3Z" />
     </svg>
@@ -219,7 +363,7 @@ export function ScaleIcon(props: IconProps) {
 
 export function GlucometerIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <rect width="12" height="16" x="6" y="3" rx="3" />
       <rect width="6" height="4" x="9" y="6" rx="1" />
       <path d="M12 13v4m-2-2h4" />
@@ -229,7 +373,7 @@ export function GlucometerIcon(props: IconProps) {
 
 export function ThyroidIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <path d="M12 4v16" />
       <path d="M12 10c-2-3-7-2.5-7 2 0 3.5 3.5 5 7 3" />
       <path d="M12 10c2-3 7-2.5 7 2 0 3.5-3.5 5-7 3" />
@@ -239,7 +383,7 @@ export function ThyroidIcon(props: IconProps) {
 
 export function ElderlyIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <circle cx="12" cy="5" r="2" />
       <path d="M10 21v-6l-2-3 3-3 3 3v9M17 14v7M17 14a2 2 0 0 1 2 2" />
     </svg>
@@ -248,9 +392,54 @@ export function ElderlyIcon(props: IconProps) {
 
 export function BriefcaseMedicalIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
       <rect width="18" height="14" x="3" y="6" rx="2" />
       <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10v6m-3-3h6" />
+    </svg>
+  );
+}
+
+export function ClipboardCheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect width="14" height="17" x="5" y="4" rx="2" />
+      <path d="M9 4V2h6v2M9 11l1.5 1.5L14 9M9 16h6" />
+    </svg>
+  );
+}
+
+export function ClipboardPlusIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <rect width="14" height="17" x="5" y="4" rx="2" />
+      <path d="M9 4V2h6v2M12 10v4m-2-2h4" />
+    </svg>
+  );
+}
+
+export function LabFlaskIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M9 3h6M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3" />
+      <path d="M7.5 14h9" />
+    </svg>
+  );
+}
+
+export function AppleIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M12 6c-2-2.5-6-1.5-7 2-1.5 5 1 11 4.5 12 1.2.4 2.5-.2 2.5-.2s1.3.6 2.5.2C18 19 20.5 13 19 8c-1-3.5-5-4.5-7-2Z" />
+      <path d="M12 6c0-2 1.5-3.5 3-4" />
+    </svg>
+  );
+}
+
+export function BottleIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M10 3h4v3l2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8l2-2V3Z" />
+      <path d="M10 13h4" />
     </svg>
   );
 }

@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { SERVICES, SHARED_URGENT_NOTE } from '../data/siteContent';
 import { ArrowRightIcon, CheckIcon } from '../components/Icons';
 import { CtaBanner, PageHero, SectionEyebrow } from '../components/Layout';
+import { ServiceCard } from '../components/ServiceCard';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ServiceDetailPage() {
@@ -22,90 +23,111 @@ export function ServiceDetailPage() {
           { label: 'Services', to: '/services' },
           { label: service.title },
         ]}
-        eyebrow={service.telugu}
+        eyebrow="Service"
+        eyebrowNote={service.telugu}
         title={service.title}
         subtitle={service.summary}
+        image={service.image}
+        imageAlt={service.title}
       />
 
-      <section className="bg-cream py-14 md:py-20">
-        <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-            <div className="overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-[0_24px_60px_-28px_rgba(13,59,79,0.35)]">
-              <img src={service.image} alt={service.title} className="aspect-[16/11] w-full object-cover" />
-            </div>
+      <section className="bg-cream py-16 md:py-24">
+        <div className="mx-auto grid max-w-[90rem] gap-12 px-5 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+          <div>
+            <SectionEyebrow>Overview</SectionEyebrow>
+            <p className="mt-6 font-serif text-2xl leading-relaxed text-pine-950 md:text-[1.75rem] md:leading-snug">
+              {service.overview}
+            </p>
 
-            <div className="space-y-6">
-              <div className="rounded-2xl border border-sand-200 bg-white p-6 md:p-8">
-                <SectionEyebrow>Overview</SectionEyebrow>
-                <p className="mt-4 text-base leading-relaxed text-ink">{service.overview}</p>
+            {(service.urgentExtra || service.includeUrgentNote) && (
+              <div className="mt-10 rounded-2xl border border-red-200 bg-red-50/60 p-6 md:p-7">
+                <h2 className="flex items-center gap-3 font-serif text-xl font-medium text-red-900">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-red-700 font-sans text-base font-bold text-white"
+                  >
+                    !
+                  </span>
+                  <span>When to seek urgent care</span>
+                </h2>
+                {service.urgentExtra && (
+                  <p className="mt-3 leading-relaxed text-red-950/85">{service.urgentExtra}</p>
+                )}
+                {service.includeUrgentNote && (
+                  <p className="mt-3 leading-relaxed text-red-950/85">{SHARED_URGENT_NOTE}</p>
+                )}
               </div>
+            )}
 
-              {(service.urgentExtra || service.includeUrgentNote) && (
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/80 p-6 text-sm leading-relaxed text-amber-950">
-                  <p className="font-bold uppercase tracking-[0.14em] text-amber-900">When to seek urgent care</p>
-                  {service.urgentExtra && <p className="mt-2">{service.urgentExtra}</p>}
-                  {service.includeUrgentNote && <p className="mt-2">{SHARED_URGENT_NOTE}</p>}
-                </div>
-              )}
-
-              {service.items.length > 0 && (
-                <div className="rounded-2xl border border-sand-200 bg-white p-6 md:p-8">
-                  <h2 className="font-display text-xl font-bold text-navy">Common concerns</h2>
-                  <ul className="mt-4 space-y-2.5">
-                    {service.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
-                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-pine-700" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="rounded-2xl border border-sand-200 bg-white p-6 md:p-8">
-                <h2 className="font-display text-xl font-bold text-navy">Assessment and management</h2>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {service.care.map((step, idx) => (
-                    <div key={step} className="rounded-xl border border-sand-200 bg-cream/60 p-4">
-                      <span className="font-serif text-sm font-semibold text-gold">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <p className="mt-1 text-sm font-semibold text-navy">{step}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <Link
+              to="/contact#appointment"
+              className="group mt-10 inline-flex items-center gap-3 rounded-full bg-[#0b3a34] px-7 py-4 font-semibold text-white transition-colors hover:bg-pine-900"
+            >
+              <span>Request an appointment</span>
+              <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
 
-          <div className="mt-16 border-t border-sand-200 pt-12">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <SectionEyebrow>More care</SectionEyebrow>
-                <h2 className="mt-3 font-serif text-3xl font-medium text-navy">Other services</h2>
+          <div className="space-y-6">
+            {service.items.length > 0 && (
+              <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7 md:p-9">
+                <SectionEyebrow>Common concerns</SectionEyebrow>
+                <ul className="mt-6 divide-y divide-gold-200/80 border-t border-gold-200/80">
+                  {service.items.map((item) => (
+                    <li key={item} className="flex gap-4 py-3.5 text-lg text-ink/85">
+                      <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full border border-gold text-gold">
+                        <CheckIcon className="size-3.5" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-pine-700 hover:text-pine-900"
-              >
-                <span>View all</span>
-                <ArrowRightIcon className="size-4" />
-              </Link>
-            </div>
+            )}
 
-            <div className="mt-7 grid gap-5 md:grid-cols-3">
-              {others.map((other) => (
-                <Link
-                  key={other.slug}
-                  to={`/services/${other.slug}`}
-                  className="rounded-2xl border border-sand-200 bg-white p-6 transition-colors hover:border-pine-500"
-                >
-                  <p className="font-telugu text-xs font-bold text-pine-700">{other.telugu}</p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-navy">{other.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{other.summary}</p>
-                </Link>
-              ))}
+            <div className="rounded-2xl bg-[#0b3a34] p-7 text-white md:p-9">
+              <SectionEyebrow light>Assessment and management</SectionEyebrow>
+              <ol className="mt-6 space-y-5">
+                {service.care.map((step, idx) => (
+                  <li key={step} className="flex items-baseline gap-5 text-lg text-white/90">
+                    <span className="w-8 shrink-0 font-serif text-xl text-[#d6b475]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-[90rem] px-5 md:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <SectionEyebrow>Services</SectionEyebrow>
+              <h2 className="mt-5 font-serif text-4xl font-medium tracking-tight text-pine-950 md:text-5xl">
+                Other services
+              </h2>
+            </div>
+            <Link
+              to="/services"
+              className="group inline-flex items-center gap-3 border-b-2 border-gold pb-1 text-lg font-semibold text-pine-950"
+            >
+              <span>View all</span>
+              <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((other, idx) => (
+              <ServiceCard
+                key={other.slug}
+                service={other}
+                displayIndex={String(idx + 1).padStart(2, '0')}
+              />
+            ))}
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GALLERY_ITEMS, type GalleryItem } from '../data/siteContent';
+import { ASSETS, GALLERY_ITEMS, type GalleryItem } from '../data/siteContent';
 import { CloseIcon } from '../components/Icons';
 import { CtaBanner, PageHero } from '../components/Layout';
 
@@ -18,22 +18,25 @@ export function GalleryPage() {
         eyebrow="Gallery"
         title="Photos and announcements."
         subtitle="The doctor, the OPD and news for patients."
+        image={ASSETS.stockLifestyle}
+        imageAlt="Healthy lifestyle and clinical care"
       />
 
-      <section className="bg-cream py-14 md:py-20">
+      <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-          <div className="flex flex-wrap gap-2">
+          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter photographs">
             {CATEGORIES.map((category) => {
               const selected = filter === category;
               return (
                 <button
                   key={category}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setFilter(category)}
-                  className={`rounded-full px-5 py-2 text-sm font-bold transition-colors ${
+                  className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${
                     selected
-                      ? 'bg-pine-700 text-white'
-                      : 'border border-sand-200 bg-white text-navy hover:border-pine-500'
+                      ? 'border-[#0b3a34] bg-[#0b3a34] text-white'
+                      : 'border-gold-200 bg-[#fffdf8] text-pine-950 hover:border-gold'
                   }`}
                 >
                   {category}
@@ -42,25 +45,23 @@ export function GalleryPage() {
             })}
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
             {visibleItems.map((item) => (
               <button
                 key={`${item.title}-${item.image}`}
                 type="button"
                 onClick={() => setActive(item)}
-                className="group overflow-hidden rounded-2xl border border-sand-200 bg-white text-left shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)] transition-transform hover:-translate-y-0.5"
+                className="group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-200 bg-[#fffdf8] text-left transition-shadow hover:shadow-[0_24px_50px_-30px_rgba(98,72,30,0.45)]"
               >
-                <div className="aspect-[4/4.3] overflow-hidden bg-pine-50">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700">{item.category}</p>
-                  <p className="mt-1 font-display text-sm font-bold text-navy">{item.title}</p>
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a6a2f]">{item.category}</p>
+                  <p className="mt-1 font-serif text-lg font-medium text-pine-950">{item.title}</p>
                 </div>
               </button>
             ))}
@@ -78,18 +79,18 @@ export function GalleryPage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl bg-[#fffdf8] shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close photo"
-              className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/90 text-navy shadow"
+              className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/95 text-pine-950 shadow"
             >
               <CloseIcon className="size-5" />
             </button>
-            <img src={active.image} alt={active.title} className="max-h-[78vh] w-full object-contain bg-sand" />
-            <p className="px-5 py-3 text-sm font-bold text-navy">{active.title}</p>
+            <img src={active.image} alt={active.title} className="max-h-[78vh] w-full bg-cream object-contain" />
+            <p className="px-6 py-4 font-serif text-lg font-medium text-pine-950">{active.title}</p>
           </div>
         </div>
       )}

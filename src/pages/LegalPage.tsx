@@ -1,5 +1,5 @@
 import { LEGAL_DOCUMENTS } from '../data/siteContent';
-import { CtaBanner, PageHero } from '../components/Layout';
+import { PageHero } from '../components/Layout';
 
 export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'disclaimer' }) {
   const doc = LEGAL_DOCUMENTS[kind];
@@ -14,11 +14,11 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'disclaimer' }
       />
 
       <section className="bg-cream py-14 md:py-20">
-        <div className="mx-auto max-w-4xl space-y-5 px-5 md:px-8">
-          {doc.sections.map((section) => (
-            <div key={section.heading} className="rounded-2xl border border-sand-200 bg-white p-6 md:p-8">
-              <h2 className="font-display text-lg font-bold text-navy">{section.heading}</h2>
-              <div className="mt-2.5 space-y-3 text-sm leading-relaxed text-muted md:text-base">
+        <div className="mx-auto max-w-3xl space-y-9 px-5 md:px-8">
+          {doc.sections.map((section, idx) => (
+            <div key={section.heading} className={idx > 0 ? 'border-t border-gold-200 pt-8' : ''}>
+              <h2 className="font-serif text-2xl font-medium text-pine-950">{section.heading}</h2>
+              <div className="mt-3 space-y-3 leading-relaxed text-ink/80">
                 {section.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -27,8 +27,6 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' | 'disclaimer' }
           ))}
         </div>
       </section>
-
-      <CtaBanner />
     </>
   );
 }

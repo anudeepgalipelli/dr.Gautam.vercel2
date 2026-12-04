@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ASSETS } from '../data/siteContent';
 import { ArrowRightIcon } from '../components/Icons';
-import { CtaBanner, PageHero } from '../components/Layout';
+import { CtaBanner, PageHero, SectionEyebrow } from '../components/Layout';
 
 type QuestionKey = 'age' | 'waist' | 'activity' | 'family';
 
@@ -81,29 +82,29 @@ function DiabetesRiskCalculator() {
   const result = getIdrsResult(score);
 
   return (
-    <div className="rounded-3xl border border-sand-200 bg-white p-7 shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)] md:p-10">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-pine-700">Diabetes</p>
-      <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-navy md:text-4xl">
+    <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7 md:p-10">
+      <SectionEyebrow>Diabetes</SectionEyebrow>
+      <h2 className="mt-5 font-serif text-3xl font-medium tracking-tight text-pine-950 md:text-[2.6rem]">
         Indian Diabetes Risk Score
       </h2>
-      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
+      <p className="mt-3 leading-relaxed text-ink/75">
         Four quick questions, developed for Indian adults by the Madras Diabetes Research Foundation.
       </p>
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-8 space-y-7">
         {IDRS_QUESTIONS.map((q) => (
           <fieldset key={q.key}>
-            <legend className="text-sm font-bold text-navy md:text-base">{q.label}</legend>
-            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            <legend className="font-serif text-xl text-pine-950">{q.label}</legend>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {q.options.map(([label, pts]) => {
                 const selected = answers[q.key] === pts;
                 return (
                   <label
                     key={label}
-                    className={`flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ring-1 transition-colors ${
+                    className={`flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 text-[15px] ring-1 transition-colors ${
                       selected
-                        ? 'bg-pine-900 text-white ring-pine-900'
-                        : 'bg-sand/60 text-ink ring-sand-200 hover:ring-pine-500'
+                        ? 'bg-[#0b3a34] text-white ring-[#0b3a34]'
+                        : 'bg-cream text-ink ring-gold-200 hover:ring-gold'
                     }`}
                   >
                     <input
@@ -115,7 +116,7 @@ function DiabetesRiskCalculator() {
                     />
                     <span
                       className={`size-4 shrink-0 rounded-full border-2 ${
-                        selected ? 'border-gold bg-gold' : 'border-pine-200'
+                        selected ? 'border-[#d6b475] bg-[#d6b475]' : 'border-gold-200'
                       }`}
                     />
                     <span>{label}</span>
@@ -140,10 +141,10 @@ function DiabetesRiskCalculator() {
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10">
               <div className={`h-full rounded-full transition-all duration-700 ${result.bar}`} style={{ width: `${score}%` }} />
             </div>
-            <p className="mt-4 text-sm leading-relaxed">{result.text}</p>
+            <p className="mt-4 leading-relaxed">{result.text}</p>
           </div>
         ) : (
-          <p className="rounded-2xl bg-sand/60 p-5 text-sm text-muted ring-1 ring-sand-200">
+          <p className="rounded-2xl bg-cream p-5 text-ink/75 ring-1 ring-gold-200">
             Answer all four questions to see your score.
           </p>
         )}
@@ -192,15 +193,15 @@ function BmiCalculator() {
   const markerPct = bmi !== null ? Math.min(100, Math.max(0, ((bmi - 15) / 20) * 100)) : 0;
 
   return (
-    <div className="rounded-3xl border border-sand-200 bg-white p-7 shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)] md:p-10">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-pine-700">Weight</p>
-      <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-navy md:text-4xl">BMI calculator</h2>
-      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">
-        Uses the cut-offs recommended for Indian adults.
-      </p>
+    <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7 md:p-10">
+      <SectionEyebrow>Weight</SectionEyebrow>
+      <h2 className="mt-5 font-serif text-3xl font-medium tracking-tight text-pine-950 md:text-[2.6rem]">
+        BMI calculator
+      </h2>
+      <p className="mt-3 leading-relaxed text-ink/75">Uses the cut-offs recommended for Indian adults.</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-bold text-navy">
+        <label className="block font-serif text-lg text-pine-950">
           Height (cm)
           <input
             type="number"
@@ -210,10 +211,10 @@ function BmiCalculator() {
             placeholder="e.g. 165"
             value={heightCm}
             onChange={(e) => setHeightCm(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-sand-200 bg-sand/40 px-4 py-3 text-base font-medium text-ink outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-100"
+            className="mt-2 w-full rounded-2xl border border-gold-200 bg-cream/60 px-4 py-3 font-sans text-lg text-ink outline-none focus:border-pine-700 focus:bg-white focus:ring-2 focus:ring-pine-100"
           />
         </label>
-        <label className="block text-sm font-bold text-navy">
+        <label className="block font-serif text-lg text-pine-950">
           Weight (kg)
           <input
             type="number"
@@ -223,7 +224,7 @@ function BmiCalculator() {
             placeholder="e.g. 68"
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-sand-200 bg-sand/40 px-4 py-3 text-base font-medium text-ink outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-100"
+            className="mt-2 w-full rounded-2xl border border-gold-200 bg-cream/60 px-4 py-3 font-sans text-lg text-ink outline-none focus:border-pine-700 focus:bg-white focus:ring-2 focus:ring-pine-100"
           />
         </label>
       </div>
@@ -232,12 +233,12 @@ function BmiCalculator() {
         <div className="relative h-3 rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 via-45% to-red-500">
           {bmi !== null && (
             <span
-              className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-navy shadow-lg transition-all duration-500"
+              className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-pine-950 shadow-lg transition-all duration-500"
               style={{ left: `${markerPct}%` }}
             />
           )}
         </div>
-        <div className="mt-2 flex justify-between text-xs font-semibold text-muted">
+        <div className="mt-2 flex justify-between text-xs font-semibold text-ink/65">
           <span>15</span>
           <span>18.5</span>
           <span>23</span>
@@ -247,12 +248,12 @@ function BmiCalculator() {
 
         {bmi !== null && info ? (
           <div className="mt-6">
-            <p className="font-serif text-5xl font-medium text-navy">{bmi.toFixed(1)}</p>
+            <p className="font-serif text-5xl font-medium text-pine-950">{bmi.toFixed(1)}</p>
             <p className={`mt-1 text-lg font-bold ${info.tone}`}>{info.label}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{info.text}</p>
+            <p className="mt-3 leading-relaxed text-ink/75">{info.text}</p>
           </div>
         ) : (
-          <p className="mt-6 text-sm text-muted">Enter your height and weight to see your BMI.</p>
+          <p className="mt-6 text-ink/70">Enter your height and weight to see your BMI.</p>
         )}
       </div>
     </div>
@@ -267,22 +268,24 @@ export function HealthToolsPage() {
         eyebrow="Health tools"
         title="Check your risk in two minutes."
         subtitle="A diabetes risk score and a BMI calculator made for Indian adults. Your answers stay on your device."
+        image={ASSETS.stockDiabetes}
+        imageAlt="Blood sugar screening"
       />
 
-      <section className="bg-cream py-14 md:py-20">
+      <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] space-y-8 px-5 md:px-8">
-          <div className="grid items-start gap-8 lg:grid-cols-2">
+          <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_1fr]">
             <DiabetesRiskCalculator />
             <BmiCalculator />
           </div>
 
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-200 bg-[#fdfaf4] p-6 md:flex-row md:items-center">
-            <p className="text-sm leading-relaxed text-muted">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-200 bg-[#fffdf8] p-6 md:flex-row md:items-center">
+            <p className="text-sm leading-relaxed text-ink/75">
               These tools are for awareness only. BMI and the risk score are screening measures, not a diagnosis, and do not replace a consultation and blood tests.
             </p>
             <Link
               to="/contact#appointment"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-pine-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-pine-900"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0b3a34] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-pine-900"
             >
               <span>Book a check-up</span>
               <ArrowRightIcon className="size-4" />

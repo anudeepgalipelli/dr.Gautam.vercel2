@@ -1,6 +1,6 @@
-import { CLINIC, CLINIC_LOCATIONS } from '../data/siteContent';
+import { ASSETS, CLINIC, CLINIC_LOCATIONS } from '../data/siteContent';
 import { AppointmentForm } from '../components/AppointmentForm';
-import { ArrowUpRightIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from '../components/Icons';
+import { ArrowRightIcon, ArrowUpRightIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from '../components/Icons';
 import { PageHero, SectionEyebrow } from '../components/Layout';
 
 export function ContactPage() {
@@ -11,139 +11,160 @@ export function ContactPage() {
         eyebrow="Contact"
         title="Book Your Consultation."
         subtitle="Dr Gautam consults Monday to Saturday at three locations in Hyderabad: Apollo Hospitals – DRDO Kanchanbagh, Padma Nursing Home – Karmanghat, and Vaidyalaya Speciality Clinics – LB Nagar."
+        image={ASSETS.doctorScrubs}
+        imageAlt="Dr Gautam Gorityala"
+        imageTop
       />
 
-      <section id="appointment" className="bg-cream py-14 md:py-20">
-        <div className="mx-auto grid max-w-[90rem] items-start gap-10 px-5 md:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+      <section id="appointment" className="bg-cream py-16 md:py-24">
+        <div className="mx-auto grid max-w-[90rem] items-start gap-10 px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionEyebrow>Appointments</SectionEyebrow>
-            <h2 className="mt-4 font-serif text-3xl font-medium tracking-tight text-navy md:text-4xl">
+            <h2 className="mt-5 font-serif text-4xl font-medium tracking-tight text-pine-950 md:text-5xl">
               Request an Appointment.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">
+            <p className="mt-4 text-lg leading-relaxed text-ink/75">
               Send your details and the clinic will call you to confirm the clinic and time, or call the appointment line directly.
             </p>
 
-            <ol className="mt-7 space-y-4">
+            <ol className="mt-8 space-y-5">
               {[
                 'Fill in the patient’s name, mobile number and preferred clinic.',
                 'Add a reason, date and time if you like. These are preferences, not confirmed slots.',
                 'The clinic team will call you to confirm the clinic and time.',
               ].map((stepText, idx) => (
-                <li
-                  key={stepText}
-                  className="flex items-start gap-3.5 rounded-2xl border border-sand-200 bg-white p-4 text-sm text-ink"
-                >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-pine-700 font-display text-xs font-bold text-white">
+                <li key={stepText} className="flex items-start gap-4 text-ink/85">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-gold font-serif text-sm text-[#8a6a2f]">
                     {idx + 1}
                   </span>
-                  <span className="leading-relaxed">{stepText}</span>
+                  <span className="pt-0.5 leading-relaxed">{stepText}</span>
                 </li>
               ))}
             </ol>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={CLINIC.phoneHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-pine-900"
-              >
-                <PhoneIcon className="size-4" />
-                <span>Call for Appointments · {CLINIC.phoneDisplay}</span>
-              </a>
+            <a
+              href={CLINIC.phoneHref}
+              className="group mt-8 flex items-center justify-between gap-4 rounded-2xl bg-[#0b3a34] px-6 py-5 text-white transition-colors hover:bg-pine-900"
+            >
+              <div className="flex items-center gap-4">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-[#d6b475]/50 text-[#d6b475]">
+                  <PhoneIcon className="size-5" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#d6b475]">
+                    Call for appointments
+                  </p>
+                  <p className="mt-0.5 font-serif text-2xl font-medium text-white md:text-3xl">
+                    {CLINIC.phoneDisplay}
+                  </p>
+                </div>
+              </div>
+              <ArrowRightIcon className="size-5 text-white/80 transition-transform group-hover:translate-x-1" />
+            </a>
+
+            <div className="mt-5">
               <a
                 href={CLINIC.prescripUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-sand-200 bg-white px-5 py-3 text-sm font-bold text-navy transition-colors hover:border-pine-700"
+                className="inline-flex items-center gap-2 text-sm font-bold text-pine-950 transition-colors hover:text-pine-700"
               >
                 <span>Book Online via Prescrip</span>
-                <span className="text-xs font-normal text-muted">(opens prescrip.in)</span>
-                <ArrowUpRightIcon className="size-4 text-pine-700" />
+                <span className="font-normal text-ink/60">(opens prescrip.in)</span>
+                <ArrowUpRightIcon className="size-4" />
               </a>
             </div>
 
-            <p className="mt-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-medium leading-relaxed text-red-800">
-              This form is for routine appointments only. For emergencies, go to the nearest emergency department immediately.
-            </p>
+            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50/70 px-5 py-4 text-sm leading-relaxed text-red-900">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-red-700 text-xs font-bold text-white"
+              >
+                !
+              </span>
+              <span>
+                This form is for routine appointments only. For emergencies, go to the nearest emergency department immediately.
+              </span>
+            </div>
           </div>
 
           <AppointmentForm variant="full" />
         </div>
       </section>
 
-      <section id="location" className="border-t border-sand-200 bg-white py-14 md:py-20">
+      <section id="location" className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <SectionEyebrow>Find us</SectionEyebrow>
-          <h2 className="mt-4 font-serif text-3xl font-medium tracking-tight text-navy md:text-4xl">
+          <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-pine-950 md:text-5xl">
             Consultation Locations in Hyderabad.
           </h2>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {CLINIC_LOCATIONS.map((loc) => (
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {CLINIC_LOCATIONS.map((loc, idx) => (
               <div
                 key={loc.number}
-                className="flex flex-col overflow-hidden rounded-2xl border border-sand-200 bg-cream/50 shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-gold-200 bg-[#fffdf8]"
               >
-                <div className="p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
-                      {loc.number} · {loc.areaTag}
-                    </span>
-                    <span className="rounded-full bg-pine-50 px-3 py-1 text-[11px] font-bold text-pine-700">
-                      {loc.days}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl font-bold text-navy">{loc.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{loc.address}</p>
+                <iframe
+                  title={`Map for ${loc.name}`}
+                  src={loc.mapEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-44 w-full border-b border-gold-200 bg-navy"
+                />
 
-                  <div className="mt-4 space-y-1.5 border-t border-sand-200 pt-3 text-sm">
-                    {loc.timings.map((slot) => (
-                      <div key={slot.label} className="flex justify-between gap-2">
-                        <span className="text-muted">{slot.label}</span>
-                        <span className="font-bold text-navy">{slot.time}</span>
-                      </div>
-                    ))}
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8a6a2f]">{loc.areaTag}</p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-pine-950">{loc.name}</h3>
+                  <p className="mt-2 flex items-start gap-2 text-sm text-ink/75">
+                    <MapPinIcon className="mt-0.5 size-4 shrink-0 text-gold" />
+                    <span>
+                      {idx === 2 ? '1st Floor, Apollo Hospitals, DRDO Kanchanbagh, Hyderabad, Telangana – 500058' : loc.address}
+                    </span>
+                  </p>
+
+                  <div className="mt-5 flex-1 border-t border-gold-200 pt-4 text-sm">
+                    <p className="flex items-center gap-2 font-semibold text-pine-950">
+                      <ClockIcon className="size-4 text-gold" />
+                      <span>Mon – Sat</span>
+                    </p>
+                    <div className="mt-2 space-y-1 pl-6 text-ink/75">
+                      {loc.timings.map((slot) => (
+                        <p key={slot.label}>{slot.time}</p>
+                      ))}
+                    </div>
                   </div>
 
                   <a
                     href={loc.mapLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-pine-700 hover:text-pine-900"
+                    className="group mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#0b3a34] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-pine-900"
                   >
-                    <MapPinIcon className="size-4" />
                     <span>Get directions</span>
-                    <ArrowUpRightIcon className="size-3.5" />
+                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
-
-                <iframe
-                  title={`Map for ${loc.name}`}
-                  src={loc.mapEmbed}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="mt-auto h-56 w-full border-t border-sand-200"
-                />
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-gold-200 bg-[#fdfaf4] px-6 py-5 text-sm md:flex-row md:items-center">
-            <p className="text-ink">
-              <ClockIcon className="mr-2 inline size-4 text-pine-700" />
+          <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-gold-200 bg-cream px-6 py-5 text-sm md:flex-row md:items-center">
+            <p className="text-ink/85">
+              <ClockIcon className="mr-2 inline size-4 text-gold" />
               Sunday: by prior appointment only. Timings may vary, including on holidays. Please call{' '}
-              <a href={CLINIC.phoneHref} className="font-bold text-navy underline underline-offset-2">
+              <a href={CLINIC.phoneHref} className="font-bold text-pine-950 underline underline-offset-2">
                 {CLINIC.phoneDisplay}
               </a>{' '}
               before you come.
             </p>
-            <div className="flex flex-wrap gap-4 font-bold text-navy">
+            <div className="flex flex-wrap gap-5 font-semibold text-pine-950">
               <a href={CLINIC.phoneHref} className="inline-flex items-center gap-1.5 hover:text-pine-700">
-                <PhoneIcon className="size-4 text-pine-700" />
+                <PhoneIcon className="size-4 text-gold" />
                 <span>{CLINIC.phoneDisplay}</span>
               </a>
               <a href={CLINIC.emailHref} className="inline-flex items-center gap-1.5 hover:text-pine-700">
-                <MailIcon className="size-4 text-pine-700" />
+                <MailIcon className="size-4 text-gold" />
                 <span>{CLINIC.email}</span>
               </a>
             </div>

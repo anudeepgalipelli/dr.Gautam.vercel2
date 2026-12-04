@@ -1,6 +1,5 @@
 import { CREDITS } from '../data/siteContent';
-import { ArrowUpRightIcon } from '../components/Icons';
-import { CtaBanner, PageHero } from '../components/Layout';
+import { PageHero } from '../components/Layout';
 
 export function CreditsPage() {
   return (
@@ -13,35 +12,35 @@ export function CreditsPage() {
       />
 
       <section className="bg-cream py-14 md:py-20">
-        <div className="mx-auto grid max-w-[90rem] gap-4 px-5 md:grid-cols-2 md:px-8 lg:grid-cols-3">
-          {CREDITS.map((credit) => (
-            <a
-              key={credit.number}
-              href={credit.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-2xl border border-sand-200 bg-white p-6 transition-colors hover:border-pine-500"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-serif text-lg font-medium text-gold">{credit.number}</span>
-                  <span className="rounded-full bg-pine-50 px-2.5 py-0.5 text-[11px] font-bold text-pine-700">
-                    {credit.license}
-                  </span>
+        <div className="mx-auto max-w-4xl px-5 md:px-8">
+          <ol className="divide-y divide-gold-200 border-y border-gold-200">
+            {CREDITS.map((credit) => (
+              <li
+                key={credit.number}
+                className="flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center"
+              >
+                <div className="flex items-baseline gap-6">
+                  <span className="font-serif text-lg text-gold">{credit.number}</span>
+                  <div>
+                    <p className="font-serif text-xl font-medium text-pine-950">{credit.subject}</p>
+                    <p className="mt-1 text-sm text-ink/75">
+                      {credit.author} · {credit.license}
+                    </p>
+                  </div>
                 </div>
-                <h2 className="mt-3 font-display text-base font-bold text-navy">{credit.subject}</h2>
-                <p className="mt-1 text-sm text-muted">{credit.author}</p>
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-pine-700 group-hover:text-pine-900">
-                <span>Wikimedia Commons</span>
-                <ArrowUpRightIcon className="size-3.5" />
-              </span>
-            </a>
-          ))}
+                <a
+                  href={credit.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start text-sm font-semibold text-pine-950 underline decoration-gold underline-offset-4 hover:text-pine-700 sm:self-center"
+                >
+                  Wikimedia Commons
+                </a>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      <CtaBanner />
     </>
   );
 }
