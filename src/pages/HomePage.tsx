@@ -391,10 +391,10 @@ export function HomePage() {
                   className="absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2 object-contain object-bottom"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-[#0b4544] via-[#0b4544]/85 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9">
+                <div className="absolute inset-x-0 bottom-0 p-7 pr-32 text-white md:p-9 md:pr-44">
                   <span className="block h-0.5 w-12 bg-gold" aria-hidden="true" />
                   <p className="mt-4 font-serif text-2xl font-medium tracking-tight md:text-3xl">{CLINIC.name}</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80">
                     {CLINIC.role}
                   </p>
                 </div>

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { SERVICES } from './data/siteContent';
 import { Layout } from './components/Layout';
 import { ContactPage } from './pages/ContactPage';
 import { CreditsPage } from './pages/CreditsPage';
@@ -32,8 +33,12 @@ const ROUTE_TITLES: Record<string, string> = {
 function RouteTitleSync() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title =
-      ROUTE_TITLES[pathname] ?? 'Dr Gautam Gorityala | General Physician & Diabetologist | Hyderabad';
+    const matchedService = pathname.startsWith('/services/')
+      ? SERVICES.find((s) => `/services/${s.slug}` === pathname)
+      : undefined;
+    document.title = matchedService
+      ? `${matchedService.title} | Dr Gautam Gorityala`
+      : ROUTE_TITLES[pathname] ?? 'Dr Gautam Gorityala | General Physician & Diabetologist | Hyderabad';
   }, [pathname]);
   return null;
 }
