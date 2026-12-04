@@ -15,8 +15,10 @@ import {
   DropIcon,
   ElderlyIcon,
   GlucometerIcon,
+  HandHeartIcon,
   HeartOutlineIcon,
   HeartPulseIcon,
+  HospitalBuildingIcon,
   LabFlaskIcon,
   LungsIcon,
   MapPinIcon,
@@ -32,6 +34,7 @@ import {
   ThyroidIcon,
   UserIcon,
   UsersIcon,
+  VideoLaptopIcon,
 } from '../components/Icons';
 import { CtaBanner, SectionEyebrow } from '../components/Layout';
 import { ServiceIcon } from '../components/ServiceCard';
@@ -470,17 +473,18 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-6 border-t border-gold/60 pt-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-gold-200">
+          <ul className="mt-14 grid gap-6 border-t border-gold/60 pt-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-gold-200">
             {[
-              'Patient-first approach',
-              'In-person consultations',
-              'Video follow-ups',
-            ].map((item) => (
-              <div key={item} className="text-center font-serif text-xl text-pine-950 sm:px-6">
-                {item}
-              </div>
+              { icon: HandHeartIcon, label: 'Patient-first approach' },
+              { icon: HospitalBuildingIcon, label: 'In-person consultations' },
+              { icon: VideoLaptopIcon, label: 'Video follow-ups' },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-6 sm:justify-center sm:px-4">
+                <Icon className="size-14 shrink-0 text-gold" />
+                <span className="font-serif text-xl text-pine-950 md:text-2xl">{label}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

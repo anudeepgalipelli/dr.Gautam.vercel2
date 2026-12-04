@@ -324,14 +324,14 @@ export function Layout() {
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-sand-200 bg-white/95 shadow-[0_6px_24px_-18px_rgba(13,59,79,0.5)] backdrop-blur-lg">
         <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-5 py-3 md:px-8 xl:px-5 2xl:px-8">
-          <Link to="/" className="flex items-center gap-3">
+          <Link to="/" className="flex shrink-0 items-center gap-3">
             <BrandMark className="size-11 shrink-0 2xl:size-12" />
-            <div className="leading-tight">
-              <p className="font-display text-lg font-extrabold tracking-tight text-navy md:text-xl 2xl:text-[1.35rem]">
+            <span className="leading-tight">
+              <span className="block font-display text-lg font-extrabold tracking-tight text-navy md:text-xl 2xl:text-[1.35rem]">
                 {CLINIC.name}
-              </p>
-              <p className="text-[12px] font-semibold text-pine-700 2xl:text-[13px]">{CLINIC.role}</p>
-            </div>
+              </span>
+              <span className="block text-[12px] font-semibold text-pine-700 2xl:text-[13px]">{CLINIC.role}</span>
+            </span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center xl:flex">
@@ -386,7 +386,7 @@ export function Layout() {
           <div className="flex items-center gap-2.5">
             <Link
               to="/contact#appointment"
-              className="hidden items-center gap-2 rounded-lg bg-pine-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-pine-900 sm:flex 2xl:px-5"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-pine-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-pine-900 sm:flex 2xl:px-5"
             >
               <CalendarIcon className="size-4" />
               <span>Book Appointment</span>

@@ -451,3 +451,27 @@ export function StarIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function HandHeartIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M12 9.8S8.8 7.9 8.8 5.6A1.9 1.9 0 0 1 12 4.5a1.9 1.9 0 0 1 3.2 1.1c0 2.3-3.2 4.2-3.2 4.2ZM2.5 15.5l2.5-1.8a3.5 3.5 0 0 1 3.3-.5l3.7 1.3a1.3 1.3 0 0 1-.8 2.5l-3.2-.8m4 1.1 5.2-2.6a1.6 1.6 0 0 1 2 2.4l-4.5 3.6a4 4 0 0 1-3.4.8L5.5 19.8l-3 .7" />
+    </svg>
+  );
+}
+
+export function HospitalBuildingIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M3.5 21h17M5 21V10h4M15 10h4v11M9 21V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v16M12 7v4M10 9h4M11 21v-3.5h2V21M6.5 13h1M6.5 16.5h1M16.5 13h1M16.5 16.5h1" />
+    </svg>
+  );
+}
+
+export function VideoLaptopIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      <path d="M4.5 5.5h15a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1ZM2 19.5h20M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm-3.5 4a3.5 3.5 0 0 1 7 0" />
+    </svg>
+  );
+}
