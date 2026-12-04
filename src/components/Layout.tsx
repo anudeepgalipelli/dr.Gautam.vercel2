@@ -4,29 +4,34 @@ import { CLINIC, FOOTER_LOGO_DATA_URI, SERVICES } from '../data/siteContent';
 import {
   ArrowRightIcon,
   ArrowUpIcon,
-  ArrowUpRightIcon,
   BrandMark,
   CalendarIcon,
   ChevronDownIcon,
   ClockIcon,
   CloseIcon,
+  DropIcon,
+  ElderlyIcon,
+  HeartPulseIcon,
+  LungsIcon,
   MailIcon,
   MapPinIcon,
   MenuIcon,
   PhoneIcon,
+  SearchPlusIcon,
+  ThermometerIcon,
   WhatsAppIcon,
 } from './Icons';
 
 const DIABETES_DROPDOWN = [
-  { label: 'Diabetes & Thyroid', to: '/services/diabetes-thyroid' },
-  { label: 'Blood Pressure, Weight & Lifestyle', to: '/services/bp-lifestyle' },
+  { label: 'Diabetes & Thyroid', to: '/services/diabetes-thyroid', icon: DropIcon },
+  { label: 'Blood Pressure, Weight & Lifestyle', to: '/services/bp-lifestyle', icon: HeartPulseIcon },
 ];
 
 const GENERAL_DROPDOWN = [
-  { label: 'Asthma & COPD', to: '/services/asthma-copd' },
-  { label: 'Infections, Fever & Anemia', to: '/services/fever-infection' },
-  { label: 'Complex & Autoimmune Conditions', to: '/services/complex-care' },
-  { label: 'Geriatric Care', to: '/services/geriatric-care' },
+  { label: 'Asthma & COPD', to: '/services/asthma-copd', icon: LungsIcon },
+  { label: 'Infections, Fever & Anemia', to: '/services/fever-infection', icon: ThermometerIcon },
+  { label: 'Complex & Autoimmune Conditions', to: '/services/complex-care', icon: SearchPlusIcon },
+  { label: 'Geriatric Care', to: '/services/geriatric-care', icon: ElderlyIcon },
 ];
 
 const MOBILE_NAV = [
@@ -78,18 +83,18 @@ export function PageHero({
   eyebrow,
   eyebrowNote,
   title,
+  titleItalic,
   subtitle,
   image,
-  imageAlt = '',
   imageTop = false,
 }: {
   breadcrumb: { label: string; to?: string }[];
   eyebrow: string;
   eyebrowNote?: string;
   title: string;
+  titleItalic?: string;
   subtitle: string;
   image?: string;
-  imageAlt?: string;
   imageTop?: boolean;
 }) {
   return (
@@ -97,15 +102,18 @@ export function PageHero({
       <svg
         aria-hidden="true"
         viewBox="0 0 400 400"
-        className="pointer-events-none absolute -left-40 -top-40 -z-10 size-[30rem] text-gold opacity-20"
+        className="absolute -left-40 -top-40 -z-10 size-[30rem] text-gold opacity-20"
       >
-        <circle cx="200" cy="200" r="185" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        <circle cx="200" cy="200" r="130" fill="none" stroke="currentColor" strokeDasharray="3 7" strokeWidth="1" />
+        <g fill="none" stroke="currentColor">
+          <circle cx="200" cy="200" r="120" strokeWidth="1" />
+          <circle cx="200" cy="200" r="160" strokeDasharray="2 8" strokeWidth="1" />
+          <circle cx="200" cy="200" r="198" strokeWidth="1.2" />
+        </g>
       </svg>
 
       <div
-        className={`mx-auto max-w-[90rem] px-5 pb-14 pt-8 md:px-8 md:pb-20 md:pt-12 ${
-          image ? 'grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16' : ''
+        className={`mx-auto grid max-w-[90rem] items-center gap-10 px-5 pb-14 pt-8 md:px-8 md:pb-20 md:pt-12 ${
+          image ? 'lg:grid-cols-[1.15fr_0.85fr] lg:gap-16' : ''
         }`}
       >
         <div>
@@ -130,30 +138,29 @@ export function PageHero({
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
             <SectionEyebrow>{eyebrow}</SectionEyebrow>
-            {eyebrowNote && (
-              <span className="font-telugu text-sm font-bold text-pine-700">{eyebrowNote}</span>
-            )}
+            {eyebrowNote && <span className="font-telugu text-sm font-bold text-gold">{eyebrowNote}</span>}
           </div>
 
           <h1 className="mt-5 max-w-[18ch] font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-pine-950 sm:text-5xl md:text-6xl xl:text-[4.25rem]">
             {title}
+            {titleItalic && <span className="block italic">{titleItalic}</span>}
           </h1>
 
-          <p className="mt-6 max-w-2xl border-l-2 border-gold pl-6 text-lg leading-relaxed text-ink/75 md:text-xl">
+          <p className="mt-7 max-w-2xl border-l-2 border-gold pl-6 text-lg leading-relaxed text-pine-950/80 md:text-xl">
             {subtitle}
           </p>
         </div>
 
         {image && (
-          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+          <div className="relative pl-4 pt-4">
             <div
               aria-hidden="true"
-              className="absolute -left-3 -top-3 bottom-4 right-4 rounded-[2.25rem] border-[1.5px] border-gold/70"
+              className="absolute bottom-6 left-0 right-6 top-0 rounded-[2.25rem] border-[1.5px] border-gold/70"
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-sand shadow-[0_24px_50px_-28px_rgba(13,59,79,0.45)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-30px_rgba(11,69,68,0.55)]">
               <img
                 src={image}
-                alt={imageAlt}
+                alt=""
                 className={`size-full object-cover ${imageTop ? 'object-top' : 'object-center'}`}
               />
             </div>
@@ -162,7 +169,7 @@ export function PageHero({
       </div>
 
       <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-        <div className="h-px bg-gold/50" />
+        <span className="block h-px bg-gold/50" />
       </div>
     </section>
   );
@@ -203,16 +210,16 @@ export function CtaBanner() {
           <div className="flex flex-col items-start gap-4 lg:items-end">
             <Link
               to="/contact#appointment"
-              className="inline-flex items-center gap-3 rounded-full bg-cream px-8 py-4 text-base font-semibold text-pine-950 transition-colors hover:bg-white"
+              className="group inline-flex items-center gap-3 rounded-full bg-cream px-8 py-4 text-lg font-semibold text-pine-950 transition-colors hover:bg-white"
             >
               <span>Book an appointment</span>
-              <ArrowUpRightIcon className="size-4" />
+              <ArrowRightIcon className="size-5 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <a
               href={CLINIC.phoneHref}
-              className="inline-flex items-center gap-3 rounded-full border border-[#d6b475]/70 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center gap-3 rounded-full border border-[#d6b475]/70 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10"
             >
-              <PhoneIcon className="size-4 text-[#d6b475]" />
+              <PhoneIcon className="size-5 text-[#d6b475]" />
               <span>{CLINIC.phoneDisplay}</span>
             </a>
           </div>
@@ -235,7 +242,7 @@ function DesktopDropdown({
 }: {
   label: string;
   to: string;
-  items: { label: string; to: string }[];
+  items: { label: string; to: string; icon: typeof DropIcon }[];
   activeMatch: (pathname: string) => boolean;
 }) {
   const { pathname } = useLocation();
@@ -245,24 +252,27 @@ function DesktopDropdown({
     <div className="group relative">
       <Link
         to={to}
-        className={`${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink hover:text-pine-700'}`}
+        className={`${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink/80 hover:text-pine-700'}`}
       >
         <span>{label}</span>
-        <ChevronDownIcon className="size-3.5 transition-transform duration-200 group-hover:rotate-180" />
+        <ChevronDownIcon className="size-4 transition-transform group-hover:rotate-180" />
       </Link>
-      <div className="pointer-events-none absolute left-0 top-full z-50 w-72 pt-3 opacity-0 transition-all duration-150 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
-        <div className="rounded-2xl border border-sand-200 bg-white p-2 shadow-[0_24px_60px_-28px_rgba(13,59,79,0.45)]">
-          {items.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-pine-50 hover:text-pine-900"
-            >
-              <span>{item.label}</span>
-              <ArrowRightIcon className="size-3.5 text-pine-700" />
-            </Link>
+      <div className="invisible absolute left-0 top-full z-10 w-72 translate-y-2 pt-4 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+        <ul className="rounded-xl border border-sand-200 bg-white p-2 shadow-xl">
+          {items.map(({ label: itemLabel, to: itemTo, icon: Icon }) => (
+            <li key={itemTo}>
+              <Link
+                to={itemTo}
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold text-ink/85 transition-colors hover:bg-pine-50 hover:text-pine-700"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-pine-50 text-pine-700">
+                  <Icon className="size-4" />
+                </span>
+                <span>{itemLabel}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </div>
   );
@@ -272,6 +282,7 @@ export function Layout() {
   const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const [railHidden, setRailHidden] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -295,27 +306,53 @@ export function Layout() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll('[data-hide-rail="true"]'));
+    if (!targets.length || typeof IntersectionObserver === 'undefined') {
+      setRailHidden(false);
+      return;
+    }
+
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setRailHidden(visible.size > 0);
+      },
+      { threshold: 0.05 }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
   return (
     <div className="flex min-h-screen flex-col bg-cream text-ink">
       {/* Top Utility Bar */}
       <div className="bg-navy text-[13px] text-white/90">
         <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 py-2.5 md:px-8">
-          <div className="flex items-center gap-6">
-            <a href={CLINIC.phoneHref} className="inline-flex items-center gap-2 font-medium hover:text-white">
-              <PhoneIcon className="size-3.5 text-pine-200" />
+          <div className="flex items-center gap-6 lg:gap-8">
+            <a href={CLINIC.phoneHref} className="flex items-center gap-2 font-semibold hover:text-white">
+              <PhoneIcon className="size-4" />
               <span>{CLINIC.phoneDisplay}</span>
             </a>
-            <a href={CLINIC.emailHref} className="hidden items-center gap-2 hover:text-white md:inline-flex">
-              <MailIcon className="size-3.5 text-pine-200" />
+            <a href={CLINIC.emailHref} className="hidden items-center gap-2 hover:text-white md:flex">
+              <MailIcon className="size-4" />
               <span>{CLINIC.email}</span>
             </a>
-            <span className="hidden items-center gap-2 text-white/85 xl:inline-flex">
-              <MapPinIcon className="size-3.5 text-pine-200" />
+            <span className="hidden items-center gap-2 xl:flex">
+              <MapPinIcon className="size-4" />
               <span>{CLINIC.primaryLocationShort}</span>
             </span>
           </div>
-          <Link to="/contact#location" className="inline-flex items-center gap-2 text-white/85 hover:text-white">
-            <ClockIcon className="size-3.5 text-pine-200" />
+          <Link
+            to="/contact#location"
+            className="hidden items-center gap-2 whitespace-pre underline-offset-4 hover:text-white hover:underline sm:flex"
+          >
+            <ClockIcon className="size-4" />
             <span>Consultation timings vary by clinic</span>
           </Link>
         </div>
@@ -324,7 +361,11 @@ export function Layout() {
       {/* Main Sticky Header */}
       <header className="sticky top-0 z-50 border-b border-sand-200 bg-white/95 shadow-[0_6px_24px_-18px_rgba(13,59,79,0.5)] backdrop-blur-lg">
         <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-5 py-3 md:px-8 xl:px-5 2xl:px-8">
-          <Link to="/" className="flex shrink-0 items-center gap-3">
+          <Link
+            to="/"
+            aria-label="Dr Gautam Gorityala Consultant Physician & Diabetologist – home"
+            className="flex shrink-0 items-center gap-3"
+          >
             <BrandMark className="size-11 shrink-0 2xl:size-12" />
             <span className="leading-tight">
               <span className="block font-display text-lg font-extrabold tracking-tight text-navy md:text-xl 2xl:text-[1.35rem]">
@@ -338,13 +379,13 @@ export function Layout() {
             <NavLink
               to="/"
               end
-              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink hover:text-pine-700'}`}
+              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink/80 hover:text-pine-700'}`}
             >
               Home
             </NavLink>
             <NavLink
               to="/doctor"
-              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink hover:text-pine-700'}`}
+              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink/80 hover:text-pine-700'}`}
             >
               About Doctor
             </NavLink>
@@ -365,19 +406,19 @@ export function Layout() {
             <NavLink
               to="/services"
               end
-              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink hover:text-pine-700'}`}
+              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink/80 hover:text-pine-700'}`}
             >
               Treatments &amp; Services
             </NavLink>
             <NavLink
               to="/patient-guide"
-              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink hover:text-pine-700'}`}
+              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink/80 hover:text-pine-700'}`}
             >
               Patient Guide
             </NavLink>
             <NavLink
               to="/contact"
-              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink hover:text-pine-700'}`}
+              className={({ isActive }) => `${NAV_LINK_BASE} ${isActive ? NAV_LINK_ACTIVE : 'text-ink/80 hover:text-pine-700'}`}
             >
               Contact Us
             </NavLink>
@@ -388,7 +429,7 @@ export function Layout() {
               to="/contact#appointment"
               className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-pine-700 px-4 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-pine-900 sm:flex 2xl:px-5"
             >
-              <CalendarIcon className="size-4" />
+              <CalendarIcon className="size-4 xl:hidden 2xl:block" />
               <span>Book Appointment</span>
             </Link>
             <button
@@ -396,7 +437,7 @@ export function Layout() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-sand-200 bg-white text-navy transition-colors hover:bg-pine-50 xl:hidden"
+              className="grid size-11 place-items-center rounded-lg bg-pine-50 text-pine-900 transition-colors hover:bg-pine-100 xl:hidden"
             >
               {menuOpen ? <CloseIcon className="size-5" /> : <MenuIcon className="size-5" />}
             </button>
@@ -451,14 +492,14 @@ export function Layout() {
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="grid gap-10 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
             <div>
-              <Link to="/" className="inline-block rounded-2xl bg-white px-4 py-3 shadow-sm">
-                <img src={FOOTER_LOGO_DATA_URI} alt="Dr Gautam Gorityala — Physician & Diabetologist" className="h-11 w-auto" />
-              </Link>
+              <span className="inline-block rounded-2xl bg-white px-4 py-3">
+                <img src={FOOTER_LOGO_DATA_URI} alt="Dr Gautam Gorityala — Physician & Diabetologist" className="h-12 w-auto" />
+              </span>
               <p className="mt-5 max-w-xs font-telugu text-sm leading-relaxed text-pine-200">{CLINIC.teluguTagline}</p>
             </div>
 
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Services</h2>
+              <p className="text-sm font-bold uppercase tracking-wider text-white">Services</p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {SERVICES.map((service) => (
                   <li key={service.slug}>
@@ -471,7 +512,7 @@ export function Layout() {
             </div>
 
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Clinic</h2>
+              <p className="text-sm font-bold uppercase tracking-wider text-white">Clinic</p>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {FOOTER_CLINIC_LINKS.map((item) => (
                   <li key={item.to}>
@@ -484,38 +525,41 @@ export function Layout() {
             </div>
 
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Visit</h2>
-              <div className="mt-4 space-y-3 text-sm leading-relaxed">
-                <div>
+              <p className="text-sm font-bold uppercase tracking-wider text-white">Visit</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed">
+                <li>
                   <p className="font-semibold text-white">Padma Nursing Home</p>
                   <p>Karmanghat, Hyderabad</p>
-                </div>
-                <div>
+                </li>
+                <li>
                   <p className="font-semibold text-white">Vaidyalaya Speciality Clinics</p>
                   <p>L.B. Nagar, Hyderabad</p>
-                </div>
-                <div>
+                </li>
+                <li>
                   <p className="font-semibold text-white">Apollo Hospitals</p>
                   <p>1st Floor, Apollo Hospitals, DRDO Kanchanbagh, Hyderabad, Telangana – 500058</p>
-                </div>
-                <p className="pt-1 text-pine-200/90">Mon – Sat · Sunday by prior appointment only</p>
-                <p>
-                  <a href={CLINIC.phoneHref} className="font-bold text-white hover:underline">
+                </li>
+                <li className="pt-1 text-pine-200/90">Mon – Sat · Sunday by prior appointment only</li>
+                <li>
+                  <a href={CLINIC.phoneHref} className="text-lg font-bold text-white transition-colors hover:text-pine-200">
                     {CLINIC.phoneDisplay}
                   </a>
-                </p>
-                <p>
+                </li>
+                <li>
                   <a href={CLINIC.emailHref} className="hover:text-white hover:underline">
                     {CLINIC.email}
                   </a>
-                </p>
-              </div>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-pine-200/90 md:flex-row md:items-center">
+          <div
+            data-hide-rail="true"
+            className="mt-12 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs text-pine-200/90 md:flex-row md:items-center"
+          >
             <p>{CLINIC.copyright}</p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 font-medium text-white/90">
+            <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-white/90">
               <Link to="/privacy" className="hover:text-white hover:underline">
                 Privacy Policy
               </Link>
@@ -528,19 +572,23 @@ export function Layout() {
               <Link to="/credits" className="hover:text-white hover:underline">
                 Image credits
               </Link>
-            </div>
+            </nav>
           </div>
         </div>
       </footer>
 
       {/* Floating Action Rail */}
-      <div className="fixed bottom-5 right-4 z-40 flex flex-col items-center gap-3">
+      <div
+        className={`fixed bottom-5 right-4 z-40 flex flex-col items-center gap-3 transition-opacity duration-300 sm:bottom-6 sm:right-5 ${
+          railHidden ? 'pointer-events-none opacity-0' : 'opacity-100'
+        }`}
+      >
         {showTop && (
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="grid size-11 place-items-center rounded-full border border-sand-200 bg-white text-pine-900 shadow-lg transition-transform hover:-translate-y-0.5"
+            className="grid size-10 place-items-center rounded-full bg-white text-pine-900 shadow-lg ring-1 ring-sand-200 transition-transform duration-300 hover:-translate-y-0.5"
           >
             <ArrowUpIcon className="size-4" />
           </button>
@@ -550,7 +598,7 @@ export function Layout() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp Dr Gautam Gorityala"
-          className="relative grid size-12 place-items-center rounded-full bg-[#1fa855] text-white shadow-lg transition-colors hover:bg-[#178a45]"
+          className="relative grid size-12 place-items-center rounded-full bg-[#1fa855] text-white shadow-lg transition-transform duration-300 hover:scale-110"
         >
           <span className="ring-pulse pointer-events-none absolute inset-0 rounded-full border-2 border-[#1fa855]" aria-hidden="true" />
           <WhatsAppIcon className="relative size-6" />
@@ -558,7 +606,7 @@ export function Layout() {
         <a
           href={CLINIC.phoneHref}
           aria-label={`Call ${CLINIC.phoneDisplay}`}
-          className="grid size-12 place-items-center rounded-full bg-flame text-white shadow-lg transition-colors hover:bg-flame-600"
+          className="hidden size-12 place-items-center rounded-full bg-flame text-white shadow-lg transition-transform duration-300 hover:scale-110 sm:grid"
         >
           <PhoneIcon className="size-5" />
         </a>

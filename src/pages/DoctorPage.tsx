@@ -1,8 +1,11 @@
 import { ASSETS, CLINIC, CLINIC_LOCATIONS, DOCTOR_PROFILE, PREVIOUS_HOSPITALS } from '../data/siteContent';
-import { CheckIcon, MapPinIcon } from '../components/Icons';
+import { CheckIcon } from '../components/Icons';
 import { CtaBanner, PageHero, SectionEyebrow } from '../components/Layout';
 
 export function DoctorPage() {
+  const focusBullets = DOCTOR_PROFILE.activities.slice(1);
+  const podcastActivity = DOCTOR_PROFILE.activities[0];
+
   return (
     <>
       <PageHero
@@ -61,30 +64,28 @@ export function DoctorPage() {
                 <span className="hidden h-px flex-1 bg-gold/60 sm:block" aria-hidden="true" />
               </div>
 
-              <ul className="relative mt-8 space-y-6 border-l border-gold-200 pl-7">
+              <ol className="mt-8 border-l border-gold/70">
                 {DOCTOR_PROFILE.qualifications.map((q) => (
-                  <li key={q.title} className="relative">
+                  <li key={q.title} className="relative pb-8 pl-9 last:pb-0">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[2.2rem] top-1.5 size-3 rotate-45 border border-gold bg-cream"
+                      className="absolute -left-[0.42rem] top-2 size-3 rotate-45 border border-gold bg-cream"
                     />
-                    <h3 className="font-serif text-xl font-medium text-pine-950">{q.title}</h3>
+                    <h3 className="font-serif text-2xl font-medium text-pine-950">{q.title}</h3>
                     <p className="mt-1 text-ink/75">{q.text}</p>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-8 md:grid-cols-2">
               <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7">
                 <h3 className="font-serif text-xl font-medium text-pine-950">Current consulting locations</h3>
-                <ul className="mt-4 space-y-3 text-sm text-ink/80">
+                <ul className="mt-5 divide-y divide-gold-200 border-t border-gold-200">
                   {CLINIC_LOCATIONS.map((loc) => (
-                    <li key={loc.name} className="flex items-start gap-2.5">
-                      <MapPinIcon className="mt-0.5 size-4 shrink-0 text-gold" />
-                      <span>
-                        <strong className="text-pine-950">{loc.name}</strong> — {loc.address}
-                      </span>
+                    <li key={loc.name} className="flex items-baseline justify-between gap-4 py-3 text-sm">
+                      <span className="font-medium text-pine-950">{loc.name}</span>
+                      <span className="text-right text-ink/55">{loc.areaTag}</span>
                     </li>
                   ))}
                 </ul>
@@ -92,22 +93,25 @@ export function DoctorPage() {
 
               <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7">
                 <h3 className="font-serif text-xl font-medium text-pine-950">Previous hospitals</h3>
-                <ul className="mt-4 space-y-2 text-sm text-ink/80">
+                <ul className="mt-5 divide-y divide-gold-200 border-t border-gold-200">
                   {PREVIOUS_HOSPITALS.map((hospital) => (
-                    <li key={hospital.name}>
-                      <span className="font-semibold text-pine-950">{hospital.name}</span>{' '}
-                      <span className="text-ink/65">· {hospital.area}</span>
+                    <li key={hospital.name} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
+                      <span className="font-medium text-pine-950">{hospital.name}</span>
+                      <span className="shrink-0 text-right text-ink/55">{hospital.area}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
+            <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7">
+              <h3 className="font-serif text-xl font-medium text-pine-950">Professional activities</h3>
+              <p className="mt-3 leading-relaxed text-ink/80">{podcastActivity}</p>
+            </div>
+
             <div className="rounded-2xl bg-[#0b3a34] p-7 text-white md:p-9">
-              <SectionEyebrow light>Focus &amp; activities</SectionEyebrow>
-              <h3 className="mt-4 font-serif text-2xl font-medium">Professional activities</h3>
-              <ul className="mt-5 grid gap-3.5 sm:grid-cols-2">
-                {DOCTOR_PROFILE.activities.map((item) => (
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {focusBullets.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-white/90">
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-[#d6b475] text-[#d6b475]">
                       <CheckIcon className="size-3" />

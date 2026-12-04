@@ -19,8 +19,8 @@ const FOOTER_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72
   <rect x="6" y="15" width="140" height="140" rx="34" fill="#0b4a4d"/>
   <path d="M26 92h26l12-30 18 58 16-44 8 16h22" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M112 34c0 0-17 19-17 30a17 17 0 0 0 34 0c0-11-17-30-17-30Z" fill="#5fd3c8"/>
-  <text x="172" y="88" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="46" font-weight="800" fill="#0d3b4f">Dr Gautam Gorityala</text>
-  <text x="174" y="132" font-family="'Manrope', Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="2.8" fill="#0e7f7c">PHYSICIAN &amp; DIABETOLOGIST</text>
+  <text x="172" y="88" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="50" font-weight="800" fill="#0d3b4f">Dr Gautam Gorityala</text>
+  <text x="174" y="132" font-family="'Manrope', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="3.2" fill="#0e7f7c">PHYSICIAN &amp; DIABETOLOGIST</text>
 </svg>`;
 
 export const FOOTER_LOGO_DATA_URI = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(FOOTER_LOGO_SVG)}`;
@@ -146,8 +146,11 @@ export interface LegalDocument {
   eyebrow: string;
   breadcrumb: string;
   title: string;
+  titleItalic?: string;
+  heroSubtitle: string;
   updated: string;
   sections: LegalSection[];
+  contactPrompt: string;
 }
 
 export const CLINIC = {
@@ -614,7 +617,7 @@ export const FAQS: FaqItem[] = [
   {
     number: '01',
     q: 'What are the consultation timings?',
-    a: 'Monday to Saturday: Padma Nursing Home – Karmanghat: 9:30–10:30 AM and 5:30–7:00 PM; Vaidyalaya Speciality Clinics – LB Nagar: 10:30–11:30 AM and 7:00–9:00 PM; Apollo Hospitals – DRDO Kanchanbagh: 11:00 AM–4:00 PM. Sunday: by prior appointment only. See Contact Us for addresses and directions.',
+    a: 'Monday to Saturday:\nPadma Nursing Home – Karmanghat: 9:30–10:30 AM and 5:30–7:00 PM\nVaidyalaya Speciality Clinics – LB Nagar: 10:30–11:30 AM and 7:00–9:00 PM\nApollo Hospitals – DRDO Kanchanbagh: 11:00 AM–4:00 PM\nSunday: by prior appointment only.\nSee Contact Us for addresses and directions.',
   },
   {
     number: '02',
@@ -832,6 +835,7 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms' | 'disclaimer', LegalDo
     eyebrow: 'Privacy Policy',
     breadcrumb: 'Privacy Policy',
     title: 'How your information is handled.',
+    heroSubtitle: 'This policy explains what details you share on this website and how they are used.',
     updated: 'Last updated: December 2026',
     sections: [
       {
@@ -843,13 +847,13 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms' | 'disclaimer', LegalDo
       {
         heading: 'How we use it',
         paragraphs: [
-          'Your entered details are formatted into a pre-filled WhatsApp message (or email fallback) on your device so you can send the appointment request directly to the clinic team to arrange or confirm a consultation slot.',
+          'Your details are prepared on your device into a pre-filled WhatsApp message (or email fallback) so you can send the appointment request directly to the clinic team to arrange or confirm a consultation slot.',
         ],
       },
       {
         heading: 'Who can see it',
         paragraphs: [
-          'This website is hosted as a static site and does not store your form submissions on a web server database. Details are shared only with the clinic contact channel you choose to message or call.',
+          'This website is hosted as a static site and does not store your form submissions on a server database. Details are shared only with the clinic contact channel you choose to message or call.',
         ],
       },
       {
@@ -867,57 +871,53 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms' | 'disclaimer', LegalDo
       {
         heading: 'Health tools',
         paragraphs: [
-          'The Indian Diabetes Risk Score (IDRS) and BMI calculator on the Health tools page run purely in your browser. Your answers and measurements stay on your device and are not sent anywhere.',
+          'The Indian Diabetes Risk Score (IDRS) and BMI calculator on the Health tools page run purely in your browser. Your answers stay on your device and are not sent anywhere.',
         ],
       },
       {
         heading: 'Phone, WhatsApp and online booking',
         paragraphs: [
-          'If you call the clinic, send a WhatsApp message, or book online through Prescrip (digiclinics.prescrip.in), those communications are governed by the respective service’s privacy terms and the clinic’s patient care practices.',
+          'If you call the clinic, message on WhatsApp, or book online through Prescrip, those services are governed by their own privacy terms and the clinic’s patient care practices.',
         ],
       },
       {
         heading: 'Your choices',
         paragraphs: [
-          'Using the online request form is optional. You can also book an appointment directly by calling +91 93461 76484 or visiting the OPD in person.',
-        ],
-      },
-      {
-        heading: 'Questions about this page',
-        paragraphs: [
-          'If you have questions about how your information is handled, call +91 93461 76484 or email drgautamgorityala@gmail.com.',
+          'Using the online request form is optional. You can book directly by calling +91 93461 76484 or visiting the OPD in person.',
         ],
       },
     ],
+    contactPrompt: 'Questions about this page? Call +91 93461 76484 or email drgautamgorityala@gmail.com.',
   },
   terms: {
     eyebrow: 'Terms of Use',
     breadcrumb: 'Terms of Use',
     title: 'Using this website.',
+    heroSubtitle: 'By using this website, you agree to the general terms outlined below.',
     updated: 'Last updated: December 2026',
     sections: [
       {
         heading: 'General information only',
         paragraphs: [
-          'Content on this website is provided for general patient information about Dr Gautam Gorityala’s clinics, services, and common adult medical conditions. It is not medical advice and does not establish a doctor–patient relationship.',
+          'Content on this website provides general information about Dr Gautam Gorityala’s clinics, services, and adult medical conditions. It is not medical advice and does not create a doctor–patient relationship.',
         ],
       },
       {
         heading: 'Appointment requests',
         paragraphs: [
-          'Submitting an appointment request is not a confirmed booking. Consultation timings and availability depend on the clinic schedule and are confirmed by the clinic team via phone or WhatsApp.',
+          'Sending an appointment request is not a confirmed booking. Timings and availability depend on the clinic schedule and are confirmed by the clinic team by phone or WhatsApp.',
         ],
       },
       {
         heading: 'Accuracy',
         paragraphs: [
-          'Reasonable care is taken to keep clinic timings, locations, and medical information up to date, though OPD schedules may occasionally change on holidays or hospital duty days. Please call +91 93461 76484 to confirm before visiting.',
+          'Reasonable care is taken to keep clinic timings, locations, and information accurate, though schedules may vary on holidays. Please call +91 93461 76484 to confirm before visiting.',
         ],
       },
       {
         heading: 'Links to other websites',
         paragraphs: [
-          'Links to external services such as Google Maps, WhatsApp, Prescrip, and Wikimedia Commons are provided for convenience. We are not responsible for the content or availability of external sites.',
+          'Links to external services such as Google Maps, WhatsApp, Prescrip, and Wikimedia Commons are provided for convenience. We are not responsible for external site content or availability.',
         ],
       },
       {
@@ -932,57 +932,49 @@ export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms' | 'disclaimer', LegalDo
           'These terms and the website content may be updated from time to time without prior notice.',
         ],
       },
-      {
-        heading: 'Questions about this page',
-        paragraphs: [
-          'For questions regarding this website, contact +91 93461 76484 or drgautamgorityala@gmail.com.',
-        ],
-      },
     ],
+    contactPrompt: 'Questions about this page? Call +91 93461 76484 or email drgautamgorityala@gmail.com.',
   },
   disclaimer: {
     eyebrow: 'Medical Disclaimer',
     breadcrumb: 'Medical Disclaimer',
-    title: 'General information, not a diagnosis.',
+    title: 'General information,',
+    titleItalic: 'not a diagnosis.',
+    heroSubtitle: 'Please read this before relying on any medical information or tools on this website.',
     updated: 'Last updated: December 2026',
     sections: [
       {
         heading: 'Not a substitute for a consultation',
         paragraphs: [
-          'Information on this website—including condition descriptions, health tips, FAQs, and service pages—is for general awareness only and does not replace an in-person medical evaluation, diagnosis, or personalised treatment plan.',
+          'Information on this website—including condition pages, health tips, and FAQs—is for general awareness only and does not replace a medical evaluation, diagnosis, or personalised treatment plan.',
         ],
       },
       {
         heading: 'Emergencies',
         paragraphs: [
-          'For chest pain, severe breathing difficulty, fainting, seizures, severe bleeding, or other medical emergencies, go to the nearest hospital emergency department immediately. Do not wait for a routine appointment form or WhatsApp reply.',
+          'For chest pain, severe breathing difficulty, fainting, seizures, severe bleeding, or other serious symptoms, go to the nearest hospital emergency department immediately. Do not wait for a routine appointment.',
         ],
       },
       {
         heading: 'Individual care',
         paragraphs: [
-          'Medical treatment, target blood sugar or blood pressure ranges, and medication choices vary from person to person. Never start, change, or stop prescribed medicines without consulting a qualified physician.',
+          'Targets and medication choices vary from person to person. Never start, change, or stop prescribed medicines without consulting a qualified physician.',
         ],
       },
       {
         heading: 'Health tools',
         paragraphs: [
-          'The Indian Diabetes Risk Score (IDRS) and BMI calculator are screening and educational measures, not a clinical diagnosis, and do not replace blood tests or a consultation.',
+          'The Indian Diabetes Risk Score (IDRS) and BMI calculator are screening measures, not a clinical diagnosis, and do not replace blood tests or a consultation.',
         ],
       },
       {
         heading: 'Images',
         paragraphs: [
-          'Illustrative medical stock photographs on this website are sourced from Wikimedia Commons and do not depict Dr Gautam Gorityala’s patients.',
-        ],
-      },
-      {
-        heading: 'Questions about this page',
-        paragraphs: [
-          'If you have medical concerns or need an appointment, please call +91 93461 76484 or email drgautamgorityala@gmail.com.',
+          'Illustrative stock photographs on this website are sourced from Wikimedia Commons and do not show Dr Gautam Gorityala’s patients.',
         ],
       },
     ],
+    contactPrompt: 'Questions about this page? Call +91 93461 76484 or email drgautamgorityala@gmail.com.',
   },
 };
 

@@ -13,7 +13,6 @@ export function PatientGuidePage() {
         title="Your Guide to Better Health."
         subtitle="General health advice and answers to the questions patients ask most. This is general information and does not replace a consultation."
         image={ASSETS.stockDiet}
-        imageAlt="Healthy diet and lifestyle guidance"
       />
 
       <section className="bg-cream py-16 md:py-24">
@@ -34,13 +33,13 @@ export function PatientGuidePage() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8a6a2f]">{tip.tag}</span>
-                  <span className="font-serif text-lg text-gold/80">{tip.number}</span>
+                  <span className="font-serif text-xl text-gold/80">{tip.number}</span>
                 </div>
                 <h3 className="mt-4 font-serif text-2xl font-medium leading-snug text-pine-950">{tip.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-ink/75">{tip.text}</p>
-                <span className="mt-6 flex items-center justify-between border-t border-gold-200 pt-4 text-sm font-semibold text-pine-950">
+                <span className="mt-6 flex items-center justify-between border-t border-gold-200 pt-4 font-semibold text-pine-950">
                   <span>{tip.linkLabel}</span>
-                  <ArrowRightIcon className="size-4 text-gold transition-transform group-hover:translate-x-1" />
+                  <ArrowRightIcon className="size-5 text-gold transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}

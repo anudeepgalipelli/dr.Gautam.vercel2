@@ -15,15 +15,15 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 py-6 text-left"
+              className="flex w-full scroll-mt-32 items-center justify-between gap-4 py-5 text-left"
             >
               <div className="flex items-baseline gap-6">
-                <span className="font-serif text-sm text-gold">{item.number}</span>
+                <span className="w-8 shrink-0 font-serif text-base text-[#8a6a2f]">{item.number}</span>
                 <span className="font-serif text-xl font-medium leading-snug text-pine-950 md:text-2xl">{item.q}</span>
               </div>
               <span
                 aria-hidden="true"
-                className={`grid size-10 shrink-0 place-items-center rounded-full border text-lg font-medium transition-colors ${
+                className={`grid size-10 shrink-0 place-items-center rounded-full border text-2xl font-light transition-colors ${
                   isOpen
                     ? 'border-pine-900 bg-pine-900 text-white'
                     : 'border-gold text-[#8a6a2f] hover:bg-gold/10'
@@ -33,7 +33,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               </span>
             </button>
             {isOpen && (
-              <div className="pb-6 pl-10 pr-4 text-base leading-relaxed text-ink/80 md:pl-12">
+              <div className="whitespace-pre-line pb-6 pl-14 pr-2 text-lg leading-relaxed text-ink/80 md:pr-16">
                 {item.a}
               </div>
             )}

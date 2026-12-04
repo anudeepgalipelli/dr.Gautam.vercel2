@@ -12,6 +12,7 @@ import {
   BriefcaseMedicalIcon,
   CalendarIcon,
   CheckIcon,
+  ChevronDownIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -24,15 +25,15 @@ interface AppointmentFormProps {
 }
 
 const COMPACT_INPUT_CLASS =
-  'w-full rounded-lg border border-gold-200 bg-white py-3 pl-12 pr-4 text-[15px] text-ink placeholder:text-muted/75 focus:border-pine-700 focus:outline-none focus:ring-2 focus:ring-pine-100';
+  'w-full rounded-lg border border-gold-200 bg-white py-3 pl-12 pr-4 text-[15px] text-ink placeholder:text-ink/55 focus:border-pine-500 focus:outline-none focus:ring-2 focus:ring-pine-200';
 
 const FULL_INPUT_CLASS =
-  'mt-2 w-full rounded-xl border border-gold-200 bg-cream/60 px-4 py-3 text-[15px] text-ink placeholder:text-muted/75 focus:border-pine-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-100';
+  'mt-2 w-full rounded-xl border border-gold-200 bg-cream px-4 py-3 text-[15px] text-ink placeholder:text-ink/50 focus:border-pine-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pine-200';
 
 export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [patientType, setPatientType] = useState('New Patient');
+  const [patientType, setPatientType] = useState('');
   const [clinic, setClinic] = useState('');
   const [concern, setConcern] = useState('');
   const [date, setDate] = useState('');
@@ -49,7 +50,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
     clinic,
     concern: concern || undefined,
     date: date || undefined,
-    patientType: variant === 'full' ? patientType : undefined,
+    patientType: variant === 'full' && patientType ? patientType : undefined,
     time: variant === 'full' ? time : undefined,
   };
 
@@ -84,7 +85,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
   const reset = () => {
     setName('');
     setPhone('');
-    setPatientType('New Patient');
+    setPatientType('');
     setClinic('');
     setConcern('');
     setDate('');
@@ -97,6 +98,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
   if (submitted) {
     return (
       <div
+        data-hide-rail="true"
         className={`overflow-hidden rounded-2xl ${
           variant === 'compact'
             ? 'bg-white shadow-[0_24px_60px_-28px_rgba(13,59,79,0.45)] ring-1 ring-sand-200'
@@ -156,83 +158,93 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
 
   if (variant === 'full') {
     return (
-      <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7 shadow-[0_18px_40px_-28px_rgba(98,72,30,0.4)] md:p-9">
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <div>
-            <label htmlFor="appt-name-full" className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-              Patient Name <span className="font-semibold lowercase text-red-700">(required)</span>
-            </label>
-            <input
-              id="appt-name-full"
-              name="name"
-              type="text"
-              required
-              placeholder="Full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className={FULL_INPUT_CLASS}
-            />
-          </div>
+      <form
+        data-hide-rail="true"
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-5 rounded-2xl border border-gold-200 bg-[#fffdf8] p-7 shadow-[0_18px_40px_-28px_rgba(98,72,30,0.4)] md:p-9"
+      >
+        <div>
+          <label htmlFor="appt-name-full" className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+            Patient Name <span className="font-semibold lowercase text-red-700">(required)</span>
+          </label>
+          <input
+            id="appt-name-full"
+            name="name"
+            type="text"
+            required
+            placeholder="Full name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={FULL_INPUT_CLASS}
+          />
+        </div>
 
-          <div>
-            <label htmlFor="appt-phone-full" className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-              Mobile Number <span className="font-semibold lowercase text-red-700">(required)</span>
-            </label>
-            <input
-              id="appt-phone-full"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              required
-              placeholder="10-digit mobile number"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className={FULL_INPUT_CLASS}
-            />
-          </div>
+        <div>
+          <label htmlFor="appt-phone-full" className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+            Mobile Number <span className="font-semibold lowercase text-red-700">(required)</span>
+          </label>
+          <input
+            id="appt-phone-full"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            required
+            placeholder="10-digit mobile number"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className={FULL_INPUT_CLASS}
+          />
+        </div>
 
-          <fieldset>
-            <legend className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-              Patient Type <span className="font-normal lowercase text-ink/60">(optional)</span>
-            </legend>
-            <div className="mt-2 grid gap-3 sm:grid-cols-2">
-              {['New Patient', 'Follow-up Patient'].map((typeOption) => {
-                const selected = patientType === typeOption;
-                return (
-                  <label
-                    key={typeOption}
-                    className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
-                      selected
-                        ? 'border-[#0b3a34] bg-cream text-pine-950'
-                        : 'border-gold-200 bg-white text-ink/80 hover:border-gold'
+        <fieldset>
+          <legend className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+            Patient Type <span className="font-normal lowercase text-ink/60">(optional)</span>
+          </legend>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            {['New Patient', 'Follow-up Patient'].map((typeOption) => {
+              const selected = patientType === typeOption;
+              return (
+                <label
+                  key={typeOption}
+                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
+                    selected
+                      ? 'border-[#0b3a34] bg-[#0b3a34] text-white'
+                      : 'border-gold-200 bg-cream text-pine-950 hover:border-gold'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="patientType"
+                    value={typeOption}
+                    checked={selected}
+                    onChange={(e) => setPatientType(e.target.value)}
+                    className="sr-only"
+                  />
+                  <span
+                    className={`size-4 shrink-0 rounded-full border-2 ${
+                      selected ? 'border-[#d6b475] bg-[#d6b475]' : 'border-gold/60'
                     }`}
-                  >
-                    <input
-                      type="radio"
-                      name="patientType"
-                      value={typeOption}
-                      checked={selected}
-                      onChange={(e) => setPatientType(e.target.value)}
-                      className="accent-[#0b3a34]"
-                    />
-                    <span>{typeOption}</span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
+                  />
+                  <span>{typeOption}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
 
-          <div>
-            <label htmlFor="appt-clinic-full" className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-              Preferred Clinic <span className="font-semibold lowercase text-red-700">(required)</span>
-            </label>
+        <div>
+          <label htmlFor="appt-clinic-full" className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+            Preferred Clinic <span className="font-semibold lowercase text-red-700">(required)</span>
+          </label>
+          <div className="relative">
             <select
               id="appt-clinic-full"
               name="clinic"
               required
               value={clinic}
               onChange={(e) => setClinic(e.target.value)}
-              className={FULL_INPUT_CLASS}
+              className={`${FULL_INPUT_CLASS} appearance-none pr-10 ${!clinic ? 'text-ink/55' : ''}`}
             >
               <option value="">Select a clinic</option>
               {CLINIC_SELECT_OPTIONS.map((option) => (
@@ -241,18 +253,21 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
                 </option>
               ))}
             </select>
+            <ChevronDownIcon className="pointer-events-none absolute right-4 top-[58%] size-4 -translate-y-1/2 text-ink/70" />
           </div>
+        </div>
 
-          <div>
-            <label htmlFor="appt-concern-full" className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-              Reason for Consultation <span className="font-normal lowercase text-ink/60">(optional)</span>
-            </label>
+        <div>
+          <label htmlFor="appt-concern-full" className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+            Reason for Consultation <span className="font-normal lowercase text-ink/60">(optional)</span>
+          </label>
+          <div className="relative">
             <select
               id="appt-concern-full"
               name="concern"
               value={concern}
               onChange={(e) => setConcern(e.target.value)}
-              className={FULL_INPUT_CLASS}
+              className={`${FULL_INPUT_CLASS} appearance-none pr-10 ${!concern ? 'text-ink/55' : ''}`}
             >
               <option value="">Select reason for consultation (optional)</option>
               {REASON_SELECT_OPTIONS.map((option) => (
@@ -261,97 +276,99 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
                 </option>
               ))}
             </select>
+            <ChevronDownIcon className="pointer-events-none absolute right-4 top-[58%] size-4 -translate-y-1/2 text-ink/70" />
           </div>
+        </div>
 
-          <div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="appt-date-full" className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-                  Preferred Date <span className="font-normal lowercase text-ink/60">(optional)</span>
-                </label>
-                <input
-                  id="appt-date-full"
-                  name="date"
-                  type="date"
-                  min={today}
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  className={FULL_INPUT_CLASS}
-                />
-              </div>
+        <div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="appt-date-full" className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+                Preferred Date <span className="font-normal lowercase text-ink/60">(optional)</span>
+              </label>
+              <input
+                id="appt-date-full"
+                name="date"
+                type="date"
+                min={today}
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+                className={FULL_INPUT_CLASS}
+              />
+            </div>
 
-              <div>
-                <label htmlFor="appt-time-full" className="block text-xs font-bold uppercase tracking-[0.14em] text-pine-950">
-                  Preferred Time <span className="font-normal lowercase text-ink/60">(optional)</span>
-                </label>
-                <div className="relative">
-                  <select
-                    id="appt-time-full"
-                    name="time"
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
-                    className={FULL_INPUT_CLASS}
-                  >
-                    <option value="Any time">Any time</option>
-                    <option value="Morning">Morning</option>
-                    <option value="Afternoon">Afternoon</option>
-                    <option value="Evening">Evening</option>
-                  </select>
-                </div>
+            <div>
+              <label htmlFor="appt-time-full" className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
+                Preferred Time <span className="font-normal lowercase text-ink/60">(optional)</span>
+              </label>
+              <div className="relative">
+                <select
+                  id="appt-time-full"
+                  name="time"
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  className={`${FULL_INPUT_CLASS} appearance-none pr-10`}
+                >
+                  <option value="Any time">Any time</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                </select>
+                <ChevronDownIcon className="pointer-events-none absolute right-4 top-[58%] size-4 -translate-y-1/2 text-ink/70" />
               </div>
             </div>
-            <p className="mt-2 text-xs text-ink/65">The date and time are preferences, not a confirmed slot.</p>
           </div>
+          <p className="mt-2 text-xs text-ink/65">The date and time are preferences, not a confirmed slot.</p>
+        </div>
 
-          <label className="flex cursor-pointer items-start gap-3 pt-1 text-xs leading-relaxed text-ink/75">
-            <input
-              type="checkbox"
-              name="consent"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-0.5 size-4 shrink-0 rounded border-gold-200 accent-[#0b3a34]"
-            />
-            <span>
-              I agree to be contacted about this appointment request, and I have read the{' '}
-              <Link to="/privacy" className="font-semibold text-pine-950 underline underline-offset-2">
-                Privacy Policy
-              </Link>
-              .
-            </span>
-          </label>
+        <label className="flex cursor-pointer items-start gap-3 pt-1 text-xs leading-relaxed text-ink/80">
+          <input
+            type="checkbox"
+            name="consent"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5 size-5 shrink-0 accent-[#0b3a34]"
+          />
+          <span>
+            I agree to be contacted about this appointment request, and I have read the{' '}
+            <Link to="/privacy" className="font-semibold text-pine-950 underline decoration-gold decoration-2 underline-offset-2">
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
 
-          {error && (
-            <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
-              {error}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b3a34] px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-pine-900"
-          >
-            <span>Request Appointment</span>
-            <ArrowRightIcon className="size-4" />
-          </button>
-
-          <p className="text-center text-xs text-ink/65">
-            A request is not a confirmed appointment. The clinic will call you to confirm.
+        {error && (
+          <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+            {error}
           </p>
-        </form>
-      </div>
+        )}
+
+        <button
+          type="submit"
+          className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0b3a34] px-6 py-4 text-base font-semibold text-white transition-colors hover:bg-pine-900"
+        >
+          <CalendarIcon className="size-5 text-[#d6b475]" />
+          <span>Request Appointment</span>
+        </button>
+
+        <p className="text-center text-xs text-ink/65">
+          A request is not a confirmed appointment. The clinic will call you to confirm.
+        </p>
+      </form>
     );
   }
 
   return (
     <div className="overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-28px_rgba(13,59,79,0.45)] ring-1 ring-sand-200">
       <div className="flex items-center gap-3 bg-gradient-to-r from-pine-900 to-pine-700 px-6 py-5 text-white">
-        <CalendarIcon className="size-6 shrink-0 text-pine-200" />
-        <h3 className="font-display text-lg font-bold leading-snug">Schedule Your Consultation</h3>
+        <CalendarIcon className="size-7 shrink-0" />
+        <p className="font-display text-xl font-bold">Schedule Your Consultation</p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-3.5 p-6">
+      <form data-hide-rail="true" onSubmit={handleSubmit} noValidate className="relative space-y-3.5 p-6">
         <div className="relative">
-          <UserIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <UserIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
           <label className="sr-only" htmlFor="appt-name-compact">
             Patient name (required)
           </label>
@@ -359,6 +376,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
             id="appt-name-compact"
             name="name"
             type="text"
+            autoComplete="name"
             required
             placeholder="Patient name (required)"
             value={name}
@@ -368,7 +386,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
         </div>
 
         <div className="relative">
-          <PhoneIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <PhoneIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
           <label className="sr-only" htmlFor="appt-phone-compact">
             Mobile number (required)
           </label>
@@ -377,6 +395,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
             name="phone"
             type="tel"
             inputMode="tel"
+            autoComplete="tel"
             required
             placeholder="Mobile number (required)"
             value={phone}
@@ -386,7 +405,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
         </div>
 
         <div className="relative">
-          <MapPinIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <MapPinIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
           <label className="sr-only" htmlFor="appt-clinic-compact">
             Preferred clinic (required)
           </label>
@@ -396,7 +415,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
             required
             value={clinic}
             onChange={(e) => setClinic(e.target.value)}
-            className={COMPACT_INPUT_CLASS}
+            className={`${COMPACT_INPUT_CLASS} appearance-none pr-10 ${!clinic ? 'text-ink/55' : ''}`}
           >
             <option value="">Preferred clinic (required)</option>
             {CLINIC_SELECT_OPTIONS.map((option) => (
@@ -405,10 +424,11 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
               </option>
             ))}
           </select>
+          <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-ink/70" />
         </div>
 
         <div className="relative">
-          <BriefcaseMedicalIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <BriefcaseMedicalIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
           <label className="sr-only" htmlFor="appt-concern-compact">
             Reason (optional)
           </label>
@@ -417,7 +437,7 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
             name="concern"
             value={concern}
             onChange={(e) => setConcern(e.target.value)}
-            className={COMPACT_INPUT_CLASS}
+            className={`${COMPACT_INPUT_CLASS} appearance-none pr-10 ${!concern ? 'text-ink/55' : ''}`}
           >
             <option value="">Reason (optional)</option>
             {REASON_SELECT_OPTIONS.map((option) => (
@@ -426,10 +446,11 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
               </option>
             ))}
           </select>
+          <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-ink/70" />
         </div>
 
         <div className="relative">
-          <CalendarIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <CalendarIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
           <label className="sr-only" htmlFor="appt-date-compact">
             Preferred date (optional)
           </label>
@@ -445,17 +466,17 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
           />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-xs leading-relaxed text-ink/75">
+        <label className="flex cursor-pointer items-start gap-3 pt-1 text-xs leading-relaxed text-ink/80">
           <input
             type="checkbox"
             name="consent"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 size-4 shrink-0 rounded border-gold-200 accent-[#0b3a34]"
+            className="mt-0.5 size-5 shrink-0 accent-[#0b3a34]"
           />
           <span>
             I agree to be contacted about this appointment request, and I have read the{' '}
-            <Link to="/privacy" className="font-semibold text-pine-950 underline underline-offset-2">
+            <Link to="/privacy" className="font-semibold text-pine-950 underline decoration-gold decoration-2 underline-offset-2">
               Privacy Policy
             </Link>
             .
@@ -470,16 +491,16 @@ export function AppointmentForm({ variant = 'compact' }: AppointmentFormProps) {
 
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-pine-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-pine-900"
+          className="group flex w-full items-center justify-center gap-2 rounded-lg bg-pine-700 px-6 py-3.5 text-lg font-bold text-white transition-colors hover:bg-pine-900"
         >
           <span>Request Appointment</span>
-          <ArrowRightIcon className="size-4" />
+          <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
         </button>
 
         <p className="text-center text-xs leading-relaxed text-ink/65">
           A request is not a confirmed appointment. The clinic will call you to confirm.
         </p>
-        <p className="text-center text-xs font-medium leading-relaxed text-red-800">
+        <p className="text-center text-xs font-semibold leading-relaxed text-red-800">
           This form is for routine appointments only. For emergencies, go to the nearest emergency department immediately.
         </p>
       </form>

@@ -13,19 +13,17 @@ export function CreditsPage() {
 
       <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-4xl px-5 md:px-8">
-          <ol className="divide-y divide-gold-200 border-y border-gold-200">
+          <ul className="divide-y divide-gold-200 border-y border-gold-200">
             {CREDITS.map((credit) => (
               <li
                 key={credit.number}
-                className="flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
               >
-                <div className="flex items-baseline gap-6">
-                  <span className="font-serif text-lg text-gold">{credit.number}</span>
+                <div className="flex items-baseline gap-5">
+                  <span className="w-7 shrink-0 font-serif text-gold">{credit.number}</span>
                   <div>
-                    <p className="font-serif text-xl font-medium text-pine-950">{credit.subject}</p>
-                    <p className="mt-1 text-sm text-ink/75">
-                      {credit.author} · {credit.license}
-                    </p>
+                    <p className="font-serif text-lg text-pine-950">{credit.subject}</p>
+                    <p className="mt-0.5 text-sm text-ink/70">{credit.author}</p>
                   </div>
                 </div>
                 <a
@@ -34,11 +32,11 @@ export function CreditsPage() {
                   rel="noopener noreferrer"
                   className="self-start text-sm font-semibold text-pine-950 underline decoration-gold underline-offset-4 hover:text-pine-700 sm:self-center"
                 >
-                  Wikimedia Commons
+                  {credit.license} · source
                 </a>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
     </>

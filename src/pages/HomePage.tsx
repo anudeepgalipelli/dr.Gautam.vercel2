@@ -4,7 +4,6 @@ import { FaqAccordion, NeedAssistanceCard } from '../components/FaqAccordion';
 import {
   AppleIcon,
   ArrowRightIcon,
-  ArrowUpRightIcon,
   BottleIcon,
   BriefcaseMedicalIcon,
   CalendarIcon,
@@ -27,7 +26,6 @@ import {
   ScaleIcon,
   SearchPlusIcon,
   ShieldIcon,
-  StarIcon,
   StethoscopeIcon,
   SunIcon,
   ThermometerIcon,
@@ -56,7 +54,7 @@ import {
 } from '../data/siteContent';
 
 function ConditionTileIcon({ kind }: { kind: (typeof COMMON_CONDITION_TILES)[number]['icon'] }) {
-  const cls = 'size-11 text-pine-700';
+  const cls = 'size-11 text-pine-700 transition-transform group-hover:scale-110';
   switch (kind) {
     case 'diabetes':
       return <GlucometerIcon className={cls} />;
@@ -122,7 +120,7 @@ function JourneyFigureIcon({ idx }: { idx: number }) {
 }
 
 function CommunityCardIcon({ kind }: { kind: (typeof COMMUNITY.items)[number]['icon'] }) {
-  const cls = 'size-7 text-gold';
+  const cls = 'size-8 text-gold';
   switch (kind) {
     case 'phone':
       return <PhoneIcon className={cls} />;
@@ -140,25 +138,45 @@ export function HomePage() {
 
   return (
     <>
-      {/* 1. Hero */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-pine-50/70 via-white to-white">
+      {/* 0. Hero */}
+      <section className="relative isolate overflow-hidden">
         <svg
           aria-hidden="true"
-          viewBox="0 0 1440 560"
+          viewBox="0 0 1440 640"
           preserveAspectRatio="xMidYMid slice"
           className="pointer-events-none absolute inset-0 -z-10 size-full"
         >
           <defs>
-            <radialGradient id="heroMintGlow" cx="72%" cy="46%" r="48%">
-              <stop offset="0%" stopColor="#dff1ee" stopOpacity="0.95" />
-              <stop offset="65%" stopColor="#eff8f6" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+            <linearGradient id="hb-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f4fafa" />
+              <stop offset="55%" stopColor="#e3f1f0" />
+              <stop offset="100%" stopColor="#cfe6e5" />
+            </linearGradient>
+            <radialGradient id="hb-glow" cx="55%" cy="48%" r="48%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+              <stop offset="65%" stopColor="#eff8f6" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#cfe6e5" stopOpacity="0" />
             </radialGradient>
+            <filter id="hb-blur" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+            <pattern id="hb-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.3" fill="#11696b" fillOpacity="0.1" />
+            </pattern>
           </defs>
-          <rect width="1440" height="560" fill="url(#heroMintGlow)" />
-          <g stroke="#11696b" strokeOpacity="0.08" fill="none">
-            <circle cx="810" cy="310" r="195" />
-            <circle cx="810" cy="310" r="260" strokeDasharray="4 8" />
+          <rect width="1440" height="640" fill="url(#hb-bg)" />
+          <g filter="url(#hb-blur)" opacity="0.55">
+            <rect x="460" y="20" width="120" height="580" rx="10" fill="#ffffff" />
+            <rect x="610" y="50" width="95" height="550" rx="10" fill="#eff8f6" />
+            <rect x="740" y="10" width="140" height="600" rx="10" fill="#ffffff" />
+            <rect x="910" y="40" width="110" height="560" rx="10" fill="#dff1ee" />
+            <rect x="1060" y="20" width="150" height="590" rx="10" fill="#ffffff" />
+          </g>
+          <ellipse cx="780" cy="300" rx="520" ry="300" fill="url(#hb-glow)" />
+          <rect x="0" y="0" width="1440" height="640" fill="url(#hb-dots)" opacity="0.55" />
+          <g stroke="#11696b" strokeOpacity="0.14" strokeWidth="3" strokeLinecap="round">
+            <path d="M90 110v22M79 121h22" />
+            <path d="M585 450v26M572 463h26" />
           </g>
         </svg>
 
@@ -173,40 +191,44 @@ export function HomePage() {
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/80">
               Diagnosis and treatment for common and complex illnesses, and personalised diabetes management for a healthier life.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3.5">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/contact#appointment"
-                className="inline-flex items-center gap-2.5 rounded-lg bg-pine-700 px-7 py-3.5 font-bold text-white shadow-[0_14px_30px_-14px_rgba(17,105,107,0.9)] transition-colors hover:bg-pine-900"
+                className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-lg bg-pine-700 px-7 py-3.5 font-bold text-white shadow-[0_14px_30px_-14px_rgba(17,105,107,0.9)] transition-colors hover:bg-pine-900"
               >
-                <CalendarIcon className="size-4" />
+                <CalendarIcon className="size-5" />
                 <span>Book Appointment</span>
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2.5 rounded-lg border-2 border-pine-700 bg-white/70 px-7 py-3 font-bold text-pine-700 transition-colors hover:bg-pine-50"
+                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border-2 border-pine-700 bg-white/70 px-7 py-3 font-bold text-pine-700 transition-colors hover:bg-pine-700 hover:text-white"
               >
                 <span>Explore Treatments</span>
-                <ArrowRightIcon className="size-4" />
+                <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
 
           {/* Center Cutout Portrait */}
-          <div className="relative mx-auto flex w-full max-w-sm items-end justify-center self-end lg:max-w-none">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-6 size-64 rounded-full bg-gradient-to-b from-pine-100/90 to-pine-50/30 ring-1 ring-pine-200/70 sm:size-72"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-12 left-4 text-4xl font-light text-pine-500/30 select-none"
-            >
-              +
-            </span>
+          <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+            <svg aria-hidden="true" viewBox="0 0 400 400" className="absolute inset-x-0 bottom-0 mx-auto w-full">
+              <defs>
+                <radialGradient id="dh-disc" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                  <stop offset="65%" stopColor="#dff1ee" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#bfe3de" stopOpacity="0.35" />
+                </radialGradient>
+              </defs>
+              <circle cx="200" cy="210" r="172" fill="url(#dh-disc)" />
+              <circle cx="200" cy="210" r="188" fill="none" stroke="#11696b" strokeOpacity="0.16" strokeDasharray="4 8" strokeWidth="1.5" />
+              <circle cx="200" cy="210" r="198" fill="none" stroke="#11696b" strokeOpacity="0.12" strokeWidth="1" />
+            </svg>
             <img
               src={ASSETS.doctorCutout}
-              alt="Dr Gautam Gorityala, Consultant Physician and Diabetologist"
-              className="relative z-10 max-h-[360px] w-auto object-contain object-bottom drop-shadow-[0_20px_30px_rgba(13,59,79,0.18)] md:max-h-[410px]"
+              alt="Dr Gautam Gorityala"
+              width={1125}
+              height={1343}
+              className="relative mx-auto block w-full drop-shadow-[0_20px_30px_rgba(13,59,79,0.18)]"
             />
           </div>
 
@@ -217,15 +239,15 @@ export function HomePage() {
               className="group flex items-center gap-4 rounded-2xl border border-white bg-white/75 p-4 shadow-[0_14px_40px_-24px_rgba(13,59,79,0.45)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white xl:p-5"
             >
               <span className="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-pine-100 to-pine-200 text-pine-700 xl:size-[4.5rem]">
-                <SearchPlusIcon className="size-7" />
+                <SearchPlusIcon className="size-8" />
               </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="font-display text-lg font-bold text-navy">General Medicine</h2>
-                <p className="mt-1 text-sm leading-snug text-ink/75">
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-bold text-navy xl:text-xl">General Medicine</span>
+                <span className="mt-0.5 block text-sm leading-snug text-muted xl:text-[15px]">
                   Fever, infections, BP, asthma and complex illnesses
-                </p>
-              </div>
-              <ChevronRightIcon className="size-5 shrink-0 text-ink/40 transition-transform group-hover:translate-x-0.5 group-hover:text-pine-700" />
+                </span>
+              </span>
+              <ChevronRightIcon className="size-5 shrink-0 text-navy/60 transition-transform group-hover:translate-x-1" />
             </Link>
 
             <Link
@@ -233,22 +255,22 @@ export function HomePage() {
               className="group flex items-center gap-4 rounded-2xl border border-white bg-white/75 p-4 shadow-[0_14px_40px_-24px_rgba(13,59,79,0.45)] backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-white xl:p-5"
             >
               <span className="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-pine-100 to-pine-200 text-pine-700 xl:size-[4.5rem]">
-                <DropIcon className="size-7" />
+                <DropIcon className="size-8" />
               </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="font-display text-lg font-bold text-navy">Diabetes Care</h2>
-                <p className="mt-1 text-sm leading-snug text-ink/75">
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-bold text-navy xl:text-xl">Diabetes Care</span>
+                <span className="mt-0.5 block text-sm leading-snug text-muted xl:text-[15px]">
                   Comprehensive diabetes management and prevention
-                </p>
-              </div>
-              <ChevronRightIcon className="size-5 shrink-0 text-ink/40 transition-transform group-hover:translate-x-0.5 group-hover:text-pine-700" />
+                </span>
+              </span>
+              <ChevronRightIcon className="size-5 shrink-0 text-navy/60 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 2. Dark Feature Strip */}
-      <section className="bg-gradient-to-r from-navy via-pine-900 to-navy text-white">
+      {/* 1. Dark Feature Strip */}
+      <div className="bg-gradient-to-r from-navy via-pine-900 to-navy text-white">
         <ul className="mx-auto grid max-w-[90rem] grid-cols-2 gap-y-5 px-5 py-5 md:px-8 lg:grid-cols-4 lg:divide-x lg:divide-white/25">
           {[
             { icon: UsersIcon, label: 'Personalised Consultation' },
@@ -256,74 +278,74 @@ export function HomePage() {
             { icon: ElderlyIcon, label: 'Geriatric & Chronic Care' },
             { icon: ShieldIcon, label: 'Safe & Evidence-based Treatment' },
           ].map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-3.5 px-4 lg:justify-center">
+            <li key={label} className="flex items-center gap-3 lg:justify-center lg:px-4">
               <Icon className="size-8 shrink-0 text-pine-200" />
-              <span className="font-semibold leading-tight text-white/95">{label}</span>
+              <span className="font-semibold leading-tight">{label}</span>
             </li>
           ))}
         </ul>
-      </section>
+      </div>
 
-      {/* 3. Specialities, Common Conditions & Sticky Form */}
+      {/* 2. Specialities, Common Conditions & Sticky Form */}
       <section className="bg-gradient-to-b from-white to-cream py-14 md:py-16">
         <div className="mx-auto grid max-w-[90rem] items-start gap-10 px-5 md:px-8 lg:grid-cols-[1fr_22rem] xl:grid-cols-[1fr_25rem]">
           <div>
             <h2 className="rule-heading font-display text-2xl font-extrabold tracking-tight text-navy md:text-[2rem]">
-              Our Specialities
+              <span className="text-center">Our Specialities</span>
             </h2>
 
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <div className="flex h-full overflow-hidden rounded-2xl bg-white shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)] ring-1 ring-sand-200">
+              <Link
+                to="/services"
+                className="group flex h-full overflow-hidden rounded-2xl bg-white ring-1 ring-sand-200 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-24px_rgba(13,59,79,0.45)]"
+              >
                 <div className="w-[45%] shrink-0 overflow-hidden">
                   <img
                     src={ASSETS.stockConsult}
                     alt="General medicine consultation"
                     loading="lazy"
-                    className="h-full min-h-44 w-full object-cover"
+                    className="size-full min-h-44 object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-xl font-bold text-navy">General Medicine</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/75">
+                  <h3 className="font-display text-xl font-bold text-navy md:text-[1.35rem]">General Medicine</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink/75">
                     Consultation, diagnosis and follow-up for fever, infections, BP, asthma and complex illnesses.
                   </p>
-                  <Link
-                    to="/services"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-pine-700 hover:text-pine-900"
-                  >
+                  <span className="mt-4 inline-flex items-center gap-2 font-bold text-pine-700">
                     <span>View Treatments</span>
-                    <ArrowRightIcon className="size-4" />
-                  </Link>
+                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
-              </div>
+              </Link>
 
-              <div className="flex h-full overflow-hidden rounded-2xl bg-white shadow-[0_14px_40px_-24px_rgba(13,59,79,0.28)] ring-1 ring-sand-200">
+              <Link
+                to="/services/diabetes-thyroid"
+                className="group flex h-full overflow-hidden rounded-2xl bg-white ring-1 ring-sand-200 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-24px_rgba(13,59,79,0.45)]"
+              >
                 <div className="w-[45%] shrink-0 overflow-hidden">
                   <img
                     src={ASSETS.stockDiabetes}
                     alt="Blood glucose check for diabetes care"
                     loading="lazy"
-                    className="h-full min-h-44 w-full object-cover"
+                    className="size-full min-h-44 object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="font-display text-xl font-bold text-navy">Diabetes Care</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/75">
+                  <h3 className="font-display text-xl font-bold text-navy md:text-[1.35rem]">Diabetes Care</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink/75">
                     Diagnosis, treatment and long-term management of diabetes and its complications.
                   </p>
-                  <Link
-                    to="/services/diabetes-thyroid"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-pine-700 hover:text-pine-900"
-                  >
+                  <span className="mt-4 inline-flex items-center gap-2 font-bold text-pine-700">
                     <span>View Treatments</span>
-                    <ArrowRightIcon className="size-4" />
-                  </Link>
+                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
-              </div>
+              </Link>
             </div>
 
             <h2 className="rule-heading mt-14 font-display text-2xl font-extrabold tracking-tight text-navy md:text-[2rem]">
-              Common Conditions
+              <span className="text-center">Common Conditions</span>
             </h2>
 
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
@@ -331,45 +353,49 @@ export function HomePage() {
                 <Link
                   key={item.label}
                   to={`/services/${item.slug}`}
-                  className="group flex flex-col items-center justify-center gap-3 rounded-xl bg-white px-2 py-5 text-center ring-1 ring-pine-200/70 transition-all hover:-translate-y-0.5 hover:ring-pine-500"
+                  className="group flex h-full flex-col items-center justify-center gap-3 rounded-xl bg-white px-2 py-5 text-center ring-1 ring-pine-200/70 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-20px_rgba(13,59,79,0.45)] hover:ring-pine-500"
                 >
                   <ConditionTileIcon kind={item.icon} />
-                  <span className="text-sm font-bold leading-tight text-navy">{item.label}</span>
+                  <span className="text-[15px] font-bold leading-tight text-navy">{item.label}</span>
                 </Link>
               ))}
             </div>
           </div>
 
-          <aside className="lg:sticky lg:top-28">
-            <AppointmentForm variant="compact" />
+          <aside>
+            <div className="lg:sticky lg:top-28">
+              <AppointmentForm variant="compact" />
+            </div>
           </aside>
         </div>
       </section>
 
-      {/* 4. Stats Strip */}
+      {/* 3. Stats Strip */}
       <section className="bg-cream pt-14 md:pt-20">
-        <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-          <div className="grid grid-cols-2 gap-y-8 pb-12 lg:grid-cols-4">
-            {STATS.map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`px-4 text-center ${idx > 0 ? 'border-l border-gold-200' : ''}`}
-              >
-                <p className="font-serif text-5xl font-medium tracking-tight text-pine-950 md:text-6xl">
-                  {stat.figure}
-                  {stat.accent && <span className="text-gold">{stat.accent}</span>}
-                </p>
-                <p className="mx-auto mt-3 max-w-[20ch] text-xs font-semibold uppercase tracking-[0.16em] text-ink/65">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div className="h-px bg-gold/60" />
+        <div className="mx-auto grid max-w-[90rem] grid-cols-2 gap-y-8 px-5 md:px-8 lg:grid-cols-4">
+          {STATS.map((stat, idx) => (
+            <div
+              key={stat.label}
+              className={`px-4 text-center ${
+                idx === 1 || idx === 3 ? 'border-l border-gold-200' : idx === 2 ? 'lg:border-l lg:border-gold-200' : ''
+              }`}
+            >
+              <p className="font-serif text-5xl font-medium text-pine-950 md:text-6xl">
+                <span>{stat.figure}</span>
+                {stat.accent && <span className="text-gold">{stat.accent}</span>}
+              </p>
+              <p className="mx-auto mt-3 max-w-[14rem] text-xs font-semibold uppercase tracking-[0.18em] text-ink/70">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-14 max-w-[90rem] px-5 md:mt-20 md:px-8">
+          <span className="block h-px bg-gold/60" />
         </div>
       </section>
 
-      {/* 5. About Your Doctor */}
+      {/* 4. About Your Doctor */}
       <section className="bg-cream py-14 md:py-20">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="flex items-center gap-6">
@@ -404,14 +430,19 @@ export function HomePage() {
               </div>
 
               <div className="absolute -right-3 bottom-6 rounded-2xl border border-gold-200 bg-[#fdfaf4] px-6 py-4 text-center shadow-[0_18px_40px_-20px_rgba(11,69,68,0.45)] md:-right-6 md:bottom-8 md:px-8 md:py-5">
-                <p className="font-serif text-3xl font-medium text-pine-950 md:text-4xl">9+ Years</p>
-                <p className="mt-0.5 font-serif text-sm italic text-ink/75">of medical practice</p>
+                <p className="font-serif text-3xl font-medium text-pine-950 md:text-[2.6rem] md:leading-tight">
+                  9+ Years
+                </p>
+                <p className="mt-0.5 font-serif text-sm italic text-ink/80 md:text-base">of medical practice</p>
               </div>
             </div>
 
             {/* Right Doctor Details */}
             <div>
-              <h2 className="max-w-[10ch] font-serif text-5xl font-semibold leading-[0.95] tracking-tight text-pine-950 sm:text-6xl xl:text-[5.4rem]">
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-pine-950 md:text-base">
+                Personal care. Clinical expertise.
+              </p>
+              <h2 className="mt-3 max-w-[10ch] font-serif text-5xl font-semibold leading-[0.95] tracking-tight text-pine-950 sm:text-6xl xl:text-[5.4rem]">
                 {CLINIC.name}
               </h2>
               <p className="mt-4 text-xl text-ink/80 md:text-2xl">{CLINIC.role}</p>
@@ -423,27 +454,27 @@ export function HomePage() {
                 </span>
               </div>
 
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/85 md:text-xl">
+              <p className="mt-7 max-w-xl font-serif text-xl leading-snug text-ink md:text-2xl">
                 Thoughtful, personalised care for diabetes, thyroid conditions and complex medical concerns, with time to listen and explain.
               </p>
 
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              <ul className="mt-7 grid gap-4 sm:grid-cols-2">
                 {[
                   { icon: DropIcon, label: 'Diabetes & thyroid care' },
                   { icon: HeartPulseIcon, label: 'Blood pressure management' },
                   { icon: ClipboardCheckIcon, label: 'Complex medical concerns' },
                   { icon: UsersIcon, label: 'Care for older adults' },
                 ].map(({ icon: Icon, label }) => (
-                  <div
+                  <li
                     key={label}
-                    className="flex items-center gap-4 rounded-xl border border-gold-200 bg-white/40 px-5 py-4"
+                    className="flex items-center gap-4 rounded-xl border border-gold-200 bg-white/40 px-6 py-4"
                   >
-                    <Icon className="size-10 shrink-0 text-gold" />
-                    <span className="h-10 w-px shrink-0 bg-gold-200" aria-hidden="true" />
-                    <span className="font-medium leading-snug text-pine-950">{label}</span>
-                  </div>
+                    <Icon className="size-12 shrink-0 text-gold" />
+                    <span className="h-12 w-px shrink-0 bg-gold-200" aria-hidden="true" />
+                    <span className="font-serif text-xl leading-tight text-pine-950">{label}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
               <div className="mt-7">
                 <p className="flex items-center gap-2 text-lg font-medium text-pine-950">
@@ -451,17 +482,18 @@ export function HomePage() {
                   <span>Consulting in Hyderabad</span>
                 </p>
                 <p className="mt-1.5 text-sm text-ink/75 md:text-base">
-                  Apollo Hospitals, DRDO Kanchanbagh · Padma Nursing Home · Vaidyalaya Speciality Clinics
+                  Apollo Hospitals, DRDO Kanchanbagh <span className="mx-2.5 text-gold">•</span> Padma Nursing Home{' '}
+                  <span className="mx-2.5 text-gold">•</span> Vaidyalaya Speciality Clinics
                 </p>
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-7">
                 <Link
                   to="/doctor"
-                  className="inline-flex items-center gap-3 rounded-full bg-pine-900 px-10 py-4 text-lg font-semibold text-white transition-colors hover:bg-pine-700"
+                  className="group inline-flex items-center gap-3 rounded-full bg-pine-900 px-10 py-4 text-lg font-semibold text-white transition-colors hover:bg-pine-700"
                 >
                   <span>Meet the Doctor</span>
-                  <ArrowRightIcon className="size-5" />
+                  <ArrowRightIcon className="size-6 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   to="/doctor#qualifications"
@@ -488,21 +520,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. Practice Locations & Previous Hospitals */}
+      {/* 5. Practice Locations & Previous Hospitals */}
       <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div>
-              <SectionEyebrow>Our practice locations</SectionEyebrow>
-              <h2 className="mt-5 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-pine-950 md:text-6xl">
-                Expert care. <span className="italic font-medium">Closer to you.</span>
+              <div className="flex items-center gap-5">
+                <span className="h-[3px] w-14 rounded-full bg-gold" aria-hidden="true" />
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-pine-950">
+                  Our practice locations
+                </p>
+              </div>
+              <h2 className="mt-4 font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-pine-950 md:text-6xl xl:text-[4.2rem]">
+                Expert care. Closer to you.
               </h2>
-              <p className="mt-4 max-w-2xl text-lg text-ink/80">
+              <p className="mt-4 text-lg text-ink/75 md:text-xl">
                 Three convenient locations across Hyderabad. Consultations Monday–Saturday.
               </p>
             </div>
-            <span className="inline-flex items-center gap-2.5 self-start rounded-full border border-gold/70 px-6 py-3 text-sm font-semibold text-pine-950">
-              <MapPinIcon className="size-4 text-gold" />
+            <span className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-gold/70 px-6 py-3 text-lg text-pine-950 md:mt-6">
+              <MapPinIcon className="size-6 text-gold" />
               <span>Hyderabad, India</span>
             </span>
           </div>
@@ -511,7 +548,7 @@ export function HomePage() {
             {CLINIC_LOCATIONS.map((loc, idx) => (
               <article
                 key={loc.number}
-                className="flex flex-col rounded-[1.75rem] border-t-[3px] border-gold bg-[#fffdf8] px-6 pb-6 pt-5 shadow-[0_18px_40px_-28px_rgba(98,72,30,0.45)] ring-1 ring-gold-200"
+                className="flex h-full flex-col rounded-[1.75rem] border-t-[3px] border-gold bg-[#fffdf8] px-6 pb-6 pt-5 shadow-[0_18px_40px_-28px_rgba(98,72,30,0.45)] ring-1 ring-gold-200"
               >
                 <span className="self-start border-b-2 border-gold pb-1 font-serif text-2xl text-gold">
                   {loc.number}
@@ -538,7 +575,7 @@ export function HomePage() {
                         {slot.label === 'Evening' ? (
                           <MoonIcon className="size-5 text-gold" />
                         ) : (
-                          <SunIcon className="size-5 text-gold" />
+                          <SunIcon className="size-6 text-gold" />
                         )}
                         <span className="text-ink/75">{slot.label}</span>
                         <span className="font-semibold text-ink">{slot.time}</span>
@@ -554,7 +591,7 @@ export function HomePage() {
                   className="group mt-6 flex items-center justify-center gap-3 rounded-xl bg-pine-900 px-6 py-3.5 text-lg font-semibold text-white shadow-[0_10px_20px_-12px_rgba(11,74,77,0.9)] transition-colors hover:bg-pine-700"
                 >
                   <span>Get directions</span>
-                  <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRightIcon className="size-6 transition-transform group-hover:translate-x-1" />
                 </a>
               </article>
             ))}
@@ -599,7 +636,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. Our Approach to Patient Care */}
+      {/* 6. Our Approach to Patient Care */}
       <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -659,41 +696,44 @@ export function HomePage() {
           </div>
 
           <div className="mt-14 flex flex-col gap-6 border-t border-gold/70 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-serif text-2xl font-medium text-pine-950 md:text-3xl">
+            <p className="font-serif text-3xl font-medium text-pine-950 md:text-[2.6rem]">
               Personal care. A clearer path forward.
             </p>
             <Link
               to="/doctor"
-              className="inline-flex items-center justify-center rounded-xl bg-pine-900 px-10 py-4 font-serif text-2xl text-white transition-colors hover:bg-pine-700"
+              className="group inline-flex items-center justify-center gap-3 rounded-xl bg-pine-900 px-10 py-4 font-serif text-2xl text-white shadow-[0_14px_30px_-14px_rgba(11,74,77,0.8)] transition-colors hover:bg-pine-700"
             >
-              Meet Dr Gautam
+              <span>Meet Dr Gautam</span>
+              <ArrowRightIcon className="size-7 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 8. Your Consultation Journey */}
+      {/* 7. Your Consultation Journey */}
       <section className="bg-[#0b3a34] py-16 text-white md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_1fr_auto] lg:gap-12">
             <div>
               <SectionEyebrow light>Your visit</SectionEyebrow>
-              <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.05] tracking-tight md:text-6xl">
+              <h2 className="mt-5 font-serif text-5xl font-medium leading-[1.05] tracking-tight md:text-6xl xl:text-[4.2rem]">
                 Your Consultation{' '}
                 <span className="block italic text-[#d6b475]">Journey.</span>
               </h2>
             </div>
 
-            <p className="max-w-md text-lg leading-relaxed text-white/85">
-              From your first call to your follow-up, know what to expect at every step.
-            </p>
+            <div className="lg:border-l lg:border-[#d6b475]/60 lg:py-6 lg:pl-10">
+              <p className="max-w-md text-lg leading-relaxed text-white/85">
+                From your first call to your follow-up, know what to expect at every step.
+              </p>
+            </div>
 
             <Link
               to="/contact#appointment"
-              className="inline-flex items-center gap-2.5 self-start rounded-full bg-cream px-7 py-3.5 text-lg font-semibold text-pine-950 transition-colors hover:bg-white lg:self-end"
+              className="group inline-flex items-center gap-2.5 self-start rounded-full bg-cream px-7 py-3.5 text-lg font-semibold text-pine-950 transition-colors hover:bg-white lg:self-end"
             >
               <span>Book an appointment</span>
-              <ArrowUpRightIcon className="size-4" />
+              <ArrowRightIcon className="size-5 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
@@ -747,35 +787,37 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. Conditions We Treat */}
+      {/* 8. Conditions We Treat */}
       <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-          <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
             <div>
               <SectionEyebrow>Areas of expertise</SectionEyebrow>
-              <h2 className="mt-5 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-pine-950 md:text-6xl">
-                Conditions <span className="italic font-medium">We Treat.</span>
+              <h2 className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-pine-950 md:text-6xl xl:text-[4rem]">
+                Conditions <span className="italic">We Treat.</span>
               </h2>
             </div>
-            <p className="max-w-lg text-lg text-ink/80">
-              Choose a condition to see how it is evaluated and treated.
-            </p>
+            <div className="lg:border-l lg:border-gold lg:py-4 lg:pl-10">
+              <p className="max-w-lg text-lg text-ink/80">
+                Choose a condition to see how it is evaluated and treated.
+              </p>
+            </div>
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CONDITION_GROUPS.map((group) => (
-              <div
+              <article
                 key={group.number}
                 className="flex flex-col rounded-2xl border border-gold-200 bg-[#fffdf8] p-7 transition-shadow duration-300 hover:shadow-[0_24px_50px_-30px_rgba(98,72,30,0.4)]"
               >
                 <div className="flex items-start justify-between">
                   <span className="grid size-16 place-items-center rounded-xl bg-[#f4ead8] text-gold">
-                    <ServiceIcon slug={group.slug} className="size-8" />
+                    <ServiceIcon slug={group.slug} className="size-9" />
                   </span>
                   <span className="font-serif text-2xl text-gold">{group.number}</span>
                 </div>
 
-                <h3 className="mt-5 font-serif text-[1.65rem] font-medium leading-tight tracking-tight text-pine-950">
+                <h3 className="mt-5 font-serif text-[1.75rem] font-medium leading-tight tracking-tight text-pine-950">
                   {group.title}
                 </h3>
 
@@ -784,7 +826,7 @@ export function HomePage() {
                     <li key={condition}>
                       <Link
                         to={`/services/${group.slug}`}
-                        className="block py-2.5 text-[15px] text-ink/80 transition-colors hover:text-pine-900"
+                        className="block py-2.5 text-[17px] text-ink/85 transition-colors hover:text-pine-900"
                       >
                         {condition}
                       </Link>
@@ -799,34 +841,34 @@ export function HomePage() {
                   <span>View care</span>
                   <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 10. Health Tips */}
+      {/* 9. Health Tips */}
       <section className="bg-white py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
             <div>
               <SectionEyebrow>Health tips</SectionEyebrow>
-              <h2 className="mt-5 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-pine-950 md:text-6xl">
+              <h2 className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-pine-950 md:text-6xl xl:text-[4rem]">
                 Health Tips from{' '}
-                <span className="block italic font-medium">Your Physician.</span>
+                <span className="block italic">Your Physician.</span>
               </h2>
             </div>
 
-            <div className="lg:border-l lg:border-gold-200 lg:pl-12">
+            <div className="lg:border-l lg:border-gold lg:py-4 lg:pl-10">
               <p className="max-w-lg text-lg text-ink/80">
                 Small, practical habits that make long-term conditions easier to manage.
               </p>
               <Link
                 to="/patient-guide"
-                className="group mt-5 inline-flex items-center gap-2 border-b-2 border-gold pb-1 font-semibold text-pine-950"
+                className="group mt-5 inline-flex items-center gap-2 border-b-2 border-gold pb-1 text-lg font-semibold text-pine-950"
               >
                 <span>View Patient Guide</span>
-                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
@@ -840,13 +882,13 @@ export function HomePage() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#8a6a2f]">{tip.tag}</span>
-                  <span className="font-serif text-lg text-gold/80">{tip.number}</span>
+                  <span className="font-serif text-xl text-gold/80">{tip.number}</span>
                 </div>
-                <h3 className="mt-4 font-serif text-xl font-semibold leading-snug text-pine-950">{tip.title}</h3>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink/75">{tip.text}</p>
-                <span className="mt-6 flex items-center justify-between border-t border-gold-200 pt-4 text-sm font-semibold text-pine-950">
+                <h3 className="mt-4 font-serif text-2xl font-medium leading-snug text-pine-950">{tip.title}</h3>
+                <p className="mt-3 flex-1 leading-relaxed text-ink/75">{tip.text}</p>
+                <span className="mt-6 flex items-center justify-between border-t border-gold-200 pt-4 font-semibold text-pine-950">
                   <span>{tip.linkLabel}</span>
-                  <ArrowRightIcon className="size-4 text-gold transition-transform group-hover:translate-x-1" />
+                  <ArrowRightIcon className="size-5 text-gold transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}
@@ -854,47 +896,48 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 11. Community Service */}
+      {/* 10. Community Service */}
       <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
-          <div className="max-w-3xl">
-            <SectionEyebrow>Community service</SectionEyebrow>
-            <h2 className="mt-5 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-pine-950 md:text-6xl">
-              Beyond the clinic, <span className="italic font-medium">serving the community.</span>
-            </h2>
-            <p className="mt-4 text-lg text-ink/80">
-              During the COVID-19 pandemic and since, Dr. Gorityala has supported patients and families well beyond his consulting rooms.
-            </p>
+          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <div>
+              <SectionEyebrow>Community service</SectionEyebrow>
+              <h2 className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-pine-950 md:text-6xl xl:text-[4rem]">
+                Beyond the clinic, <span className="italic">serving the community.</span>
+              </h2>
+            </div>
+            <div className="lg:border-l lg:border-gold lg:py-4 lg:pl-10">
+              <p className="max-w-lg text-lg text-ink/80">
+                During the COVID-19 pandemic and since, Dr. Gorityala has supported patients and families well beyond his consulting rooms.
+              </p>
+            </div>
           </div>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="flex flex-col justify-between rounded-2xl bg-[#0b3a34] p-8 text-white md:p-10">
               <div>
-                <span aria-hidden="true" className="block font-serif text-[7rem] leading-none text-[#d6b475]/50">
+                <span aria-hidden="true" className="block font-serif text-[7rem] leading-none text-[#d6b475]">
                   “
                 </span>
-                <p className="-mt-8 font-serif text-2xl italic leading-relaxed text-white md:text-[1.7rem]">
+                <blockquote className="-mt-8 font-serif text-2xl italic leading-relaxed text-white md:text-[1.9rem]">
                   {COMMUNITY.quote}
-                </p>
+                </blockquote>
               </div>
               <p className="mt-10 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.22em] text-[#d6b475]">
-                <span className="h-px w-10 bg-[#d6b475]" aria-hidden="true" />
+                <span className="h-0.5 w-10 bg-[#d6b475]" aria-hidden="true" />
                 <span>{COMMUNITY.quoteBy}</span>
               </p>
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
               {COMMUNITY.items.map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7"
-                >
-                  <span className="grid size-12 place-items-center rounded-xl bg-[#f4ead8]">
+                <div key={item.title} className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-7">
+                  <span className="grid size-14 place-items-center rounded-xl bg-[#f4ead8]">
                     <CommunityCardIcon kind={item.icon} />
                   </span>
                   {item.figure && <p className="mt-5 font-serif text-4xl font-medium text-gold">{item.figure}</p>}
-                  <h3 className="mt-4 font-serif text-xl font-semibold text-pine-950">{item.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink/75">{item.text}</p>
+                  <h3 className="mt-4 font-serif text-2xl font-medium text-pine-950">{item.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink/75">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -902,41 +945,43 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 12. Patient Stories */}
+      {/* 11. Patient Stories */}
       <section className="bg-[#0b3a34] py-16 text-white md:py-24">
         <div className="mx-auto max-w-[90rem] px-5 md:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
             <div>
               <SectionEyebrow light>Patient stories</SectionEyebrow>
-              <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.05] tracking-tight md:text-6xl">
+              <h2 className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight md:text-6xl xl:text-[4rem]">
                 In their <span className="block italic text-[#d6b475]">own words.</span>
               </h2>
             </div>
-            <p className="border-l border-white/15 pl-8 text-lg text-white/80">
-              Real experiences from patients who have trusted Dr. Gorityala with their healthcare.
-            </p>
+            <div className="lg:border-l lg:border-[#d6b475]/60 lg:py-4 lg:pl-10">
+              <p className="max-w-lg text-lg text-white/80">
+                Real experiences from patients who have trusted Dr. Gorityala with their healthcare.
+              </p>
+            </div>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((story) => (
-              <article
+              <figure
                 key={story.name}
                 className="relative flex flex-col justify-between rounded-2xl border border-[#d6b475]/35 bg-white/[0.04] p-7 md:p-8"
               >
-                <span aria-hidden="true" className="absolute right-7 top-4 font-serif text-7xl text-[#d6b475] opacity-30">
+                <span aria-hidden="true" className="absolute right-7 top-4 font-serif text-7xl text-[#d6b475] opacity-40">
                   ❞
                 </span>
 
                 <div>
-                  <div className="flex items-center gap-1 text-[#d6b475]" aria-label={`${story.rating} out of 5 stars`}>
-                    {Array.from({ length: story.rating }).map((_, idx) => (
-                      <StarIcon key={idx} className="size-4" />
-                    ))}
-                  </div>
-                  <p className="mt-5 font-serif text-lg leading-relaxed text-white/95">“{story.text}”</p>
+                  <p className="text-sm tracking-[0.2em] text-[#d6b475]" aria-label={`${story.rating} out of 5 stars`}>
+                    {'★'.repeat(story.rating)}
+                  </p>
+                  <blockquote className="mt-5 font-serif text-xl leading-relaxed text-white/95">
+                    “{story.text}”
+                  </blockquote>
                 </div>
 
-                <div className="mt-7 flex items-center gap-3.5 border-t border-white/10 pt-5">
+                <figcaption className="mt-7 flex items-center gap-3.5 border-t border-[#d6b475]/30 pt-5">
                   <span className="grid size-11 place-items-center rounded-full border border-[#d6b475] font-serif text-base text-[#d6b475]">
                     {story.initial}
                   </span>
@@ -944,20 +989,20 @@ export function HomePage() {
                     <p className="font-semibold text-white">{story.name}</p>
                     <p className="text-xs text-white/65">{story.note}</p>
                   </div>
-                </div>
-              </article>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 13. FAQs */}
+      {/* 12. FAQs */}
       <section className="bg-cream py-16 md:py-24">
         <div className="mx-auto grid max-w-[90rem] gap-12 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionEyebrow>Questions</SectionEyebrow>
             <h2 className="mt-5 font-serif text-[2.6rem] font-medium leading-[1.05] tracking-tight text-pine-950 md:text-6xl">
-              Frequently Asked Questions.
+              Frequently Asked <span className="block italic">Questions.</span>
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-pine-950/85 md:text-xl">
               Quick answers about timings, booking and what to bring.
@@ -969,7 +1014,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 14. Bottom CTA */}
+      {/* 13. Bottom CTA */}
       <CtaBanner />
     </>
   );

@@ -32,99 +32,104 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
       strokeLinecap="round"
     >
       {/* Left trees */}
-      <circle cx="52" cy="96" r="14" fill="#f4ead8" />
-      <circle cx="42" cy="103" r="10" fill="#f4ead8" />
-      <path d="M52 104v20M42 108v16" />
+      <circle cx="54" cy="92" r="13" fill="#f3e9d6" />
+      <circle cx="43" cy="100" r="10" fill="#f3e9d6" />
+      <circle cx="64" cy="101" r="8" fill="#f3e9d6" />
+      <path d="M54 100v24M43 106v18M64 107v17" />
       {/* Right trees */}
-      <circle cx="308" cy="96" r="14" fill="#f4ead8" />
-      <circle cx="318" cy="103" r="10" fill="#f4ead8" />
-      <path d="M308 104v20M318 108v16" />
+      <circle cx="306" cy="92" r="13" fill="#f3e9d6" />
+      <circle cx="317" cy="100" r="10" fill="#f3e9d6" />
+      <circle cx="296" cy="101" r="8" fill="#f3e9d6" />
+      <path d="M306 100v24M317 106v18M296 107v17" />
 
       {variant === 0 && (
         <>
-          <rect x="74" y="68" width="52" height="56" fill="#fffdf8" />
-          <rect x="126" y="42" width="108" height="82" fill="#fffdf8" />
-          <rect x="234" y="68" width="52" height="56" fill="#fffdf8" />
-          <rect x="120" y="36" width="120" height="6" fill="#f4ead8" />
-          <rect x="70" y="62" width="56" height="6" fill="#f4ead8" />
-          <rect x="234" y="62" width="56" height="6" fill="#f4ead8" />
+          <rect x="74" y="68" width="52" height="56" fill="#fffaf1" />
+          <rect x="126" y="42" width="108" height="82" fill="#fffaf1" />
+          <rect x="234" y="68" width="52" height="56" fill="#fffaf1" />
+          <rect x="120" y="36" width="120" height="6" fill="#f3e9d6" />
+          <rect x="70" y="62" width="56" height="6" fill="#f3e9d6" />
+          <rect x="234" y="62" width="56" height="6" fill="#f3e9d6" />
           {[138, 160, 182, 204].map((x) => (
             <g key={x}>
-              <rect x={x} y="52" width="14" height="16" fill="#f4ead8" />
-              <rect x={x} y="76" width="14" height="16" fill="#f4ead8" />
+              <rect x={x} y="52" width="14" height="16" fill="#f3e9d6" />
+              <rect x={x} y="76" width="14" height="16" fill="#f3e9d6" />
             </g>
           ))}
           {[84, 102, 244, 262].map((x) => (
             <g key={x}>
-              <rect x={x} y="76" width="12" height="16" fill="#f4ead8" />
-              <rect x={x} y="98" width="12" height="16" fill="#f4ead8" />
+              <rect x={x} y="76" width="12" height="16" fill="#f3e9d6" />
+              <rect x={x} y="98" width="12" height="16" fill="#f3e9d6" />
             </g>
           ))}
-          <rect x="166" y="102" width="28" height="22" fill="#f4ead8" />
+          <rect x="166" y="102" width="28" height="22" fill="#f3e9d6" />
           <path d="M180 102v22" />
         </>
       )}
 
       {variant === 1 && (
         <>
-          <rect x="72" y="76" width="56" height="48" fill="#fffdf8" />
-          <rect x="128" y="34" width="66" height="90" fill="#fffdf8" />
-          <rect x="194" y="54" width="90" height="70" fill="#fffdf8" />
-          <rect x="124" y="28" width="74" height="6" fill="#f4ead8" />
+          <rect x="72" y="76" width="56" height="48" fill="#fffaf1" />
+          <rect x="128" y="34" width="66" height="90" fill="#fffaf1" />
+          <rect x="194" y="54" width="90" height="70" fill="#fffaf1" />
+          <rect x="124" y="28" width="74" height="6" fill="#f3e9d6" />
+          <rect x="194" y="48" width="94" height="6" fill="#f3e9d6" />
           {[138, 156, 174].map((x) => (
             <g key={x}>
-              <rect x={x} y="42" width="11" height="14" fill="#f4ead8" />
-              <rect x={x} y="64" width="11" height="14" fill="#f4ead8" />
-              <rect x={x} y="86" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="42" width="11" height="14" fill="#f3e9d6" />
+              <rect x={x} y="64" width="11" height="14" fill="#f3e9d6" />
+              <rect x={x} y="86" width="11" height="14" fill="#f3e9d6" />
             </g>
           ))}
           {[204, 224, 244, 264].map((x) => (
             <g key={x}>
-              <rect x={x} y="64" width="12" height="14" fill="#f4ead8" />
-              <rect x={x} y="86" width="12" height="14" fill="#f4ead8" />
+              <rect x={x} y="64" width="12" height="14" fill="#f3e9d6" />
+              <rect x={x} y="86" width="12" height="14" fill="#f3e9d6" />
             </g>
           ))}
-          <rect x="82" y="86" width="14" height="16" fill="#f4ead8" />
-          <rect x="104" y="86" width="14" height="16" fill="#f4ead8" />
-          <rect x="150" y="106" width="22" height="18" fill="#f4ead8" />
+          <rect x="82" y="86" width="14" height="16" fill="#f3e9d6" />
+          <rect x="104" y="86" width="14" height="16" fill="#f3e9d6" />
+          <rect x="150" y="106" width="22" height="18" fill="#f3e9d6" />
         </>
       )}
 
       {variant === 2 && (
         <>
-          <rect x="66" y="58" width="84" height="66" fill="#fffdf8" />
-          <rect x="150" y="34" width="60" height="90" fill="#fffdf8" />
-          <rect x="210" y="52" width="82" height="72" fill="#fffdf8" />
+          <rect x="66" y="58" width="84" height="66" fill="#fffaf1" />
+          <rect x="150" y="34" width="60" height="90" fill="#fffaf1" />
+          <rect x="210" y="52" width="82" height="72" fill="#fffaf1" />
           <path d="M180 14v12M174 20h12" strokeWidth="2.2" />
-          <rect x="146" y="28" width="68" height="6" fill="#f4ead8" />
+          <rect x="146" y="28" width="68" height="6" fill="#f3e9d6" />
+          <rect x="62" y="52" width="88" height="6" fill="#f3e9d6" />
+          <rect x="210" y="46" width="86" height="6" fill="#f3e9d6" />
           {[76, 94, 112, 130].map((x) => (
             <g key={x}>
-              <rect x={x} y="68" width="11" height="14" fill="#f4ead8" />
-              <rect x={x} y="90" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="68" width="11" height="14" fill="#f3e9d6" />
+              <rect x={x} y="90" width="11" height="14" fill="#f3e9d6" />
             </g>
           ))}
           {[160, 178, 194].map((x) => (
             <g key={x}>
-              <rect x={x} y="44" width="10" height="14" fill="#f4ead8" />
-              <rect x={x} y="66" width="10" height="14" fill="#f4ead8" />
+              <rect x={x} y="44" width="10" height="14" fill="#f3e9d6" />
+              <rect x={x} y="66" width="10" height="14" fill="#f3e9d6" />
             </g>
           ))}
           {[220, 238, 256, 274].map((x) => (
             <g key={x}>
-              <rect x={x} y="64" width="11" height="14" fill="#f4ead8" />
-              <rect x={x} y="86" width="11" height="14" fill="#f4ead8" />
+              <rect x={x} y="64" width="11" height="14" fill="#f3e9d6" />
+              <rect x={x} y="86" width="11" height="14" fill="#f3e9d6" />
             </g>
           ))}
-          <rect x="168" y="100" width="24" height="24" fill="#f4ead8" />
+          <rect x="168" y="100" width="24" height="24" fill="#f3e9d6" />
           <path d="M180 100v24" />
         </>
       )}
 
-      {/* Ground shrubs & baseline */}
-      {Array.from({ length: 19 }).map((_, idx) => (
-        <circle key={idx} cx={68 + idx * 12.5} cy="124" r="4.5" fill="#f4ead8" />
+      {/* Ground shrubs & double baseline */}
+      {Array.from({ length: 24 }).map((_, idx) => (
+        <circle key={idx} cx={48 + idx * 11.4} cy="124" r="4" fill="#f3e9d6" />
       ))}
-      <path d="M30 128h300" />
+      <path d="M26 128h308M34 131h292" />
     </svg>
   );
 }
@@ -175,8 +180,8 @@ export function SunIcon(props: IconProps) {
 
 export function MoonIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12.5 3.2a8.8 8.8 0 1 0 8.3 11.7 7 7 0 0 1-8.3-11.7Z" />
     </svg>
   );
 }

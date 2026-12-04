@@ -7,10 +7,10 @@ export function FacilitiesPage() {
       <PageHero
         breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Care approach' }]}
         eyebrow="Care approach"
-        title="Careful diagnosis, then a plan you can follow."
+        title="Careful diagnosis,"
+        titleItalic="then a plan you can follow."
         subtitle="How a visit works, from the first consultation to long-term follow-up."
         image={ASSETS.stockCheckup}
-        imageAlt="Clinical check-up"
       />
 
       <section className="bg-cream py-16 md:py-24">
@@ -37,9 +37,9 @@ export function FacilitiesPage() {
                   />
                 </div>
                 <figcaption className="flex flex-1 flex-col p-7">
-                  <span className="font-serif text-lg text-gold">{item.number}</span>
+                  <span className="font-serif text-xl text-gold">{item.number}</span>
                   <h3 className="mt-2 font-serif text-2xl font-medium text-pine-950">{item.title}</h3>
-                  <p className="mt-2.5 leading-relaxed text-ink/75">{item.text}</p>
+                  <p className="mt-3 leading-relaxed text-ink/75">{item.text}</p>
                 </figcaption>
               </figure>
             ))}

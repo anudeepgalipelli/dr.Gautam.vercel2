@@ -1,6 +1,6 @@
 import { ASSETS, CLINIC, CLINIC_LOCATIONS } from '../data/siteContent';
 import { AppointmentForm } from '../components/AppointmentForm';
-import { ArrowRightIcon, ArrowUpRightIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from '../components/Icons';
+import { ArrowRightIcon, ClockIcon, MapPinIcon, PhoneIcon } from '../components/Icons';
 import { PageHero, SectionEyebrow } from '../components/Layout';
 
 export function ContactPage() {
@@ -12,7 +12,6 @@ export function ContactPage() {
         title="Book Your Consultation."
         subtitle="Dr Gautam consults Monday to Saturday at three locations in Hyderabad: Apollo Hospitals – DRDO Kanchanbagh, Padma Nursing Home – Karmanghat, and Vaidyalaya Speciality Clinics – LB Nagar."
         image={ASSETS.doctorScrubs}
-        imageAlt="Dr Gautam Gorityala"
         imageTop
       />
 
@@ -20,7 +19,7 @@ export function ContactPage() {
         <div className="mx-auto grid max-w-[90rem] items-start gap-10 px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionEyebrow>Appointments</SectionEyebrow>
-            <h2 className="mt-5 font-serif text-4xl font-medium tracking-tight text-pine-950 md:text-5xl">
+            <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-pine-950 md:text-5xl xl:text-6xl">
               Request an Appointment.
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-ink/75">
@@ -47,8 +46,8 @@ export function ContactPage() {
               className="group mt-8 flex items-center justify-between gap-4 rounded-2xl bg-[#0b3a34] px-6 py-5 text-white transition-colors hover:bg-pine-900"
             >
               <div className="flex items-center gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-[#d6b475]/50 text-[#d6b475]">
-                  <PhoneIcon className="size-5" />
+                <span className="grid size-14 shrink-0 place-items-center rounded-full border border-[#d6b475]/50 text-[#d6b475]">
+                  <PhoneIcon className="size-6" />
                 </span>
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#d6b475]">
@@ -59,19 +58,19 @@ export function ContactPage() {
                   </p>
                 </div>
               </div>
-              <ArrowRightIcon className="size-5 text-white/80 transition-transform group-hover:translate-x-1" />
+              <ArrowRightIcon className="size-5 text-[#d6b475] transition-transform group-hover:translate-x-1" />
             </a>
 
-            <div className="mt-5">
+            <div className="mt-6">
               <a
                 href={CLINIC.prescripUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-pine-950 transition-colors hover:text-pine-700"
+                className="group inline-flex items-center gap-2 border-b-2 border-gold pb-1 text-sm font-bold text-pine-950 transition-colors hover:text-pine-700"
               >
                 <span>Book Online via Prescrip</span>
                 <span className="font-normal text-ink/60">(opens prescrip.in)</span>
-                <ArrowUpRightIcon className="size-4" />
+                <ArrowRightIcon className="size-4 -rotate-45 text-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
@@ -105,13 +104,15 @@ export function ContactPage() {
                 key={loc.number}
                 className="flex flex-col overflow-hidden rounded-2xl border border-gold-200 bg-[#fffdf8]"
               >
-                <iframe
-                  title={`Map for ${loc.name}`}
-                  src={loc.mapEmbed}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-44 w-full border-b border-gold-200 bg-navy"
-                />
+                <div className="h-44 border-b border-gold-200 bg-navy">
+                  <iframe
+                    title={`Map for ${loc.name}`}
+                    src={loc.mapEmbed}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="size-full border-0"
+                  />
+                </div>
 
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8a6a2f]">{loc.areaTag}</p>
@@ -124,15 +125,12 @@ export function ContactPage() {
                   </p>
 
                   <div className="mt-5 flex-1 border-t border-gold-200 pt-4 text-sm">
-                    <p className="flex items-center gap-2 font-semibold text-pine-950">
-                      <ClockIcon className="size-4 text-gold" />
-                      <span>Mon – Sat</span>
-                    </p>
-                    <div className="mt-2 space-y-1 pl-6 text-ink/75">
+                    <p className="font-semibold text-pine-950">Mon – Sat</p>
+                    <ul className="mt-1 space-y-0.5 text-ink/75">
                       {loc.timings.map((slot) => (
-                        <p key={slot.label}>{slot.time}</p>
+                        <li key={slot.label}>{slot.time}</li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
 
                   <a
@@ -142,7 +140,7 @@ export function ContactPage() {
                     className="group mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#0b3a34] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-pine-900"
                   >
                     <span>Get directions</span>
-                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                    <ArrowRightIcon className="size-4 text-[#d6b475] transition-transform group-hover:translate-x-1" />
                   </a>
                 </div>
               </div>
@@ -151,24 +149,25 @@ export function ContactPage() {
 
           <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-gold-200 bg-cream px-6 py-5 text-sm md:flex-row md:items-center">
             <p className="text-ink/85">
-              <ClockIcon className="mr-2 inline size-4 text-gold" />
-              Sunday: by prior appointment only. Timings may vary, including on holidays. Please call{' '}
-              <a href={CLINIC.phoneHref} className="font-bold text-pine-950 underline underline-offset-2">
+              <strong className="text-pine-950">Sunday: by prior appointment only.</strong> Timings may vary, including on holidays. Please call{' '}
+              <a href={CLINIC.phoneHref} className="font-semibold text-pine-950 underline decoration-gold decoration-2 underline-offset-4">
                 {CLINIC.phoneDisplay}
               </a>{' '}
               before you come.
             </p>
             <div className="flex flex-wrap gap-5 font-semibold text-pine-950">
-              <a href={CLINIC.phoneHref} className="inline-flex items-center gap-1.5 hover:text-pine-700">
-                <PhoneIcon className="size-4 text-gold" />
-                <span>{CLINIC.phoneDisplay}</span>
+              <a href={CLINIC.phoneHref} className="underline decoration-gold decoration-2 underline-offset-4 hover:text-pine-700">
+                {CLINIC.phoneDisplay}
               </a>
-              <a href={CLINIC.emailHref} className="inline-flex items-center gap-1.5 hover:text-pine-700">
-                <MailIcon className="size-4 text-gold" />
-                <span>{CLINIC.email}</span>
+              <a href={CLINIC.emailHref} className="underline decoration-gold decoration-2 underline-offset-4 hover:text-pine-700">
+                {CLINIC.email}
               </a>
             </div>
           </div>
+          <p className="mt-3 flex items-center gap-2 text-xs text-ink/60">
+            <ClockIcon className="size-3.5 text-gold" />
+            <span>Apollo DRDO appointment desk: {CLINIC.apolloPhone}</span>
+          </p>
         </div>
       </section>
     </>

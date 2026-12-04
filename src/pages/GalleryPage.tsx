@@ -19,7 +19,6 @@ export function GalleryPage() {
         title="Photos and announcements."
         subtitle="The doctor, the OPD and news for patients."
         image={ASSETS.stockLifestyle}
-        imageAlt="Healthy lifestyle and clinical care"
       />
 
       <section className="bg-cream py-16 md:py-24">
@@ -51,18 +50,14 @@ export function GalleryPage() {
                 key={`${item.title}-${item.image}`}
                 type="button"
                 onClick={() => setActive(item)}
-                className="group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-200 bg-[#fffdf8] text-left transition-shadow hover:shadow-[0_24px_50px_-30px_rgba(98,72,30,0.45)]"
+                className="group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold-200 bg-[#fffdf8] p-2 text-left transition-shadow hover:shadow-[0_24px_50px_-30px_rgba(98,72,30,0.45)]"
               >
                 <img
                   src={item.image}
                   alt={item.title}
                   loading="lazy"
-                  className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-                <div className="p-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a6a2f]">{item.category}</p>
-                  <p className="mt-1 font-serif text-lg font-medium text-pine-950">{item.title}</p>
-                </div>
               </button>
             ))}
           </div>

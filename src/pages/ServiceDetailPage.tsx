@@ -21,14 +21,12 @@ export function ServiceDetailPage() {
         breadcrumb={[
           { label: 'Home', to: '/' },
           { label: 'Services', to: '/services' },
-          { label: service.title },
         ]}
-        eyebrow="Service"
+        eyebrow="Services"
         eyebrowNote={service.telugu}
         title={service.title}
         subtitle={service.summary}
         image={service.image}
-        imageAlt={service.title}
       />
 
       <section className="bg-cream py-16 md:py-24">

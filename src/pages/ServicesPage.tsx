@@ -11,7 +11,6 @@ export function ServicesPage() {
         title="Treatments & Clinical Services."
         subtitle="Diagnosis and long-term medical management for adults, from everyday conditions to complex cases."
         image={ASSETS.stockBp}
-        imageAlt="Blood pressure assessment"
       />
 
       <section className="bg-cream py-16 md:py-24">

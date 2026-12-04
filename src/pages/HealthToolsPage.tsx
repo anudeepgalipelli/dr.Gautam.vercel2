@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ASSETS } from '../data/siteContent';
-import { ArrowRightIcon } from '../components/Icons';
 import { CtaBanner, PageHero, SectionEyebrow } from '../components/Layout';
 
 type QuestionKey = 'age' | 'waist' | 'activity' | 'family';
@@ -116,7 +115,7 @@ function DiabetesRiskCalculator() {
                     />
                     <span
                       className={`size-4 shrink-0 rounded-full border-2 ${
-                        selected ? 'border-[#d6b475] bg-[#d6b475]' : 'border-gold-200'
+                        selected ? 'border-[#d6b475] bg-[#d6b475]' : 'border-gold/60'
                       }`}
                     />
                     <span>{label}</span>
@@ -135,7 +134,7 @@ function DiabetesRiskCalculator() {
               <p className="font-serif text-2xl font-medium">{result.title}</p>
               <p className="font-serif text-3xl font-medium">
                 {score}
-                <span className="text-base font-normal opacity-75"> / 100</span>
+                <span className="text-base font-normal opacity-70"> / 100</span>
               </p>
             </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10">
@@ -144,7 +143,7 @@ function DiabetesRiskCalculator() {
             <p className="mt-4 leading-relaxed">{result.text}</p>
           </div>
         ) : (
-          <p className="rounded-2xl bg-cream p-5 text-ink/75 ring-1 ring-gold-200">
+          <p className="rounded-2xl border border-dashed border-gold/60 bg-cream p-5 text-ink/65">
             Answer all four questions to see your score.
           </p>
         )}
@@ -201,7 +200,7 @@ function BmiCalculator() {
       <p className="mt-3 leading-relaxed text-ink/75">Uses the cut-offs recommended for Indian adults.</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <label className="block font-serif text-lg text-pine-950">
+        <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
           Height (cm)
           <input
             type="number"
@@ -211,10 +210,10 @@ function BmiCalculator() {
             placeholder="e.g. 165"
             value={heightCm}
             onChange={(e) => setHeightCm(e.target.value)}
-            className="mt-2 w-full rounded-2xl border border-gold-200 bg-cream/60 px-4 py-3 font-sans text-lg text-ink outline-none focus:border-pine-700 focus:bg-white focus:ring-2 focus:ring-pine-100"
+            className="mt-2 w-full rounded-xl border border-gold-200 bg-cream px-4 py-3 text-base font-normal normal-case tracking-normal text-ink outline-none focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/25"
           />
         </label>
-        <label className="block font-serif text-lg text-pine-950">
+        <label className="block text-xs font-semibold uppercase tracking-[0.16em] text-pine-950">
           Weight (kg)
           <input
             type="number"
@@ -224,7 +223,7 @@ function BmiCalculator() {
             placeholder="e.g. 68"
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
-            className="mt-2 w-full rounded-2xl border border-gold-200 bg-cream/60 px-4 py-3 font-sans text-lg text-ink outline-none focus:border-pine-700 focus:bg-white focus:ring-2 focus:ring-pine-100"
+            className="mt-2 w-full rounded-xl border border-gold-200 bg-cream px-4 py-3 text-base font-normal normal-case tracking-normal text-ink outline-none focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/25"
           />
         </label>
       </div>
@@ -238,7 +237,7 @@ function BmiCalculator() {
             />
           )}
         </div>
-        <div className="mt-2 flex justify-between text-xs font-semibold text-ink/65">
+        <div className="mt-2 flex justify-between font-serif text-xs text-gold">
           <span>15</span>
           <span>18.5</span>
           <span>23</span>
@@ -248,7 +247,7 @@ function BmiCalculator() {
 
         {bmi !== null && info ? (
           <div className="mt-6">
-            <p className="font-serif text-5xl font-medium text-pine-950">{bmi.toFixed(1)}</p>
+            <p className="font-serif text-6xl font-medium text-pine-950">{bmi.toFixed(1)}</p>
             <p className={`mt-1 text-lg font-bold ${info.tone}`}>{info.label}</p>
             <p className="mt-3 leading-relaxed text-ink/75">{info.text}</p>
           </div>
@@ -269,27 +268,27 @@ export function HealthToolsPage() {
         title="Check your risk in two minutes."
         subtitle="A diabetes risk score and a BMI calculator made for Indian adults. Your answers stay on your device."
         image={ASSETS.stockDiabetes}
-        imageAlt="Blood sugar screening"
       />
 
       <section className="bg-cream py-16 md:py-24">
-        <div className="mx-auto max-w-[90rem] space-y-8 px-5 md:px-8">
-          <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_1fr]">
-            <DiabetesRiskCalculator />
-            <BmiCalculator />
-          </div>
+        <div className="mx-auto grid max-w-[90rem] items-start gap-6 px-5 md:px-8 lg:grid-cols-[1.25fr_1fr]">
+          <DiabetesRiskCalculator />
 
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-gold-200 bg-[#fffdf8] p-6 md:flex-row md:items-center">
-            <p className="text-sm leading-relaxed text-ink/75">
-              These tools are for awareness only. BMI and the risk score are screening measures, not a diagnosis, and do not replace a consultation and blood tests.
-            </p>
-            <Link
-              to="/contact#appointment"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#0b3a34] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-pine-900"
-            >
-              <span>Book a check-up</span>
-              <ArrowRightIcon className="size-4" />
-            </Link>
+          <div>
+            <BmiCalculator />
+            <div className="mt-6 rounded-2xl bg-[#0b3a34] p-6 text-sm leading-relaxed text-white/85">
+              <p>
+                These tools are for awareness only. BMI and the risk score are screening measures, not a diagnosis, and do not replace a consultation and blood tests.
+              </p>
+              <p className="mt-4">
+                <Link
+                  to="/contact#appointment"
+                  className="font-semibold text-[#d6b475] underline decoration-2 underline-offset-4 hover:text-white"
+                >
+                  Book a check-up
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </section>
