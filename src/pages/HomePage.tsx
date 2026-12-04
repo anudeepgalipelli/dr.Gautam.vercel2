@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AppointmentForm } from '../components/AppointmentForm';
 import { FaqAccordion, NeedAssistanceCard } from '../components/FaqAccordion';
 import {
   ArrowRightIcon,
   CalendarIcon,
+  ChevronDownIcon,
   ClinicBuildingIllustration,
+  HospitalBuildingIcon,
   MapPinIcon,
   MoonIcon,
   PhoneIcon,
@@ -20,11 +23,13 @@ import {
   CONDITION_GROUPS,
   DOCTOR_PROFILE,
   FAQS,
+  PREVIOUS_HOSPITALS,
   STATS,
   TESTIMONIALS,
 } from '../data/siteContent';
 
 export function HomePage() {
+  const [showPreviousHospitals, setShowPreviousHospitals] = useState(false);
   const homeFaqs = FAQS.slice(0, 6);
   const extraQualifications = DOCTOR_PROFILE.qualifications.slice(2);
 
@@ -89,18 +94,17 @@ export function HomePage() {
               MBBS (RIMS Adilabad) · DNB General Medicine (Yashoda Hospital, Malakpet) · {CLINIC.experience}
             </p>
 
-            {/* Appointment Number & Quick Actions */}
+            {/* Quick Actions */}
             <div className="mt-7 rounded-2xl border border-white bg-white/85 p-5 shadow-[0_18px_40px_-24px_rgba(13,59,79,0.35)] backdrop-blur-md">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-pine-700">
-                Appointment Number (Mon – Sat)
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
-                  href={CLINIC.phoneHref}
+                  href={CLINIC.prescripUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-xl bg-pine-700 px-6 py-3.5 text-base font-bold text-white shadow-[0_14px_30px_-14px_rgba(17,105,107,0.9)] transition-colors hover:bg-pine-900"
                 >
-                  <PhoneIcon className="size-5" />
-                  <span>{CLINIC.phoneDisplay}</span>
+                  <CalendarIcon className="size-5" />
+                  <span>Book Appointment</span>
                 </a>
                 <a
                   href={CLINIC.whatsappHref}
@@ -260,6 +264,64 @@ export function HomePage() {
                 <a href={CLINIC.phoneHref} className="shrink-0 text-base font-bold text-pine-950 hover:text-pine-700 md:text-lg">
                   Call {CLINIC.phoneDisplay}
                 </a>
+              </div>
+
+              {/* Collapsible Previously Worked Hospitals */}
+              <div className="rounded-2xl border border-gold-200 bg-[#fffdf8] p-4 shadow-[0_14px_34px_-26px_rgba(98,72,30,0.4)] sm:p-5">
+                <button
+                  type="button"
+                  onClick={() => setShowPreviousHospitals((prev) => !prev)}
+                  aria-expanded={showPreviousHospitals}
+                  aria-controls="previous-hospitals-list"
+                  className="flex w-full items-center justify-between gap-2.5 rounded-xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-pine-700/50"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-gold-200 bg-[#f4ead8] text-gold">
+                      <HospitalBuildingIcon className="size-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-serif text-base font-medium leading-tight text-pine-950 sm:text-lg">
+                        Previously Worked
+                      </span>
+                      <span className="mt-0.5 block text-xs text-ink/65">
+                        {PREVIOUS_HOSPITALS.length} hospitals<span className="hidden sm:inline"> across Hyderabad</span>
+                      </span>
+                    </span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-gold-200 bg-cream/80 px-3 py-1.5 text-xs font-semibold text-[#8a6a2f] transition-colors hover:border-gold hover:bg-[#f4ead8] sm:gap-1.5 sm:px-3.5 sm:py-2">
+                    <span>{showPreviousHospitals ? 'Show fewer' : 'View all'}</span>
+                    <ChevronDownIcon
+                      className={`size-4 transition-transform duration-200 ${showPreviousHospitals ? 'rotate-180' : ''}`}
+                    />
+                  </span>
+                </button>
+
+                {showPreviousHospitals && (
+                  <div id="previous-hospitals-list" className="mt-4 space-y-2.5 border-t border-gold-200 pt-4">
+                    <ul className="space-y-2">
+                      {PREVIOUS_HOSPITALS.map((hospital) => (
+                        <li
+                          key={hospital.name}
+                          className="flex items-center gap-3 rounded-xl border border-gold-200/80 bg-cream/70 px-4 py-2.5 text-sm text-ink/85"
+                        >
+                          <MapPinIcon className="size-4 shrink-0 text-gold" />
+                          <span>
+                            {hospital.name}, {hospital.area}
+                            {hospital.area.includes('Mall') ? '' : ', Hyderabad'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => setShowPreviousHospitals(false)}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-gold-200 bg-cream/60 px-4 py-2.5 text-xs font-semibold text-[#8a6a2f] transition-colors hover:border-gold hover:bg-[#f4ead8]"
+                    >
+                      <span>Show fewer locations</span>
+                      <ChevronDownIcon className="size-4 rotate-180" />
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
