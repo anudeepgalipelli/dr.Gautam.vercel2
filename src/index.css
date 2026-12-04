@@ -78,6 +78,51 @@ h3 {
   animation: 3.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite ring-pulse;
 }
 
+@keyframes clinic-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes clinic-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes clinic-shimmer {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.clinic-float {
+  animation: 4.6s ease-in-out infinite clinic-float;
+}
+
+.clinic-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: 2.6s ease-in-out infinite clinic-pulse;
+}
+
+.clinic-shimmer {
+  animation: 3s ease-in-out infinite alternate clinic-shimmer;
+}
+
 .rule-heading {
   display: flex;
   align-items: center;

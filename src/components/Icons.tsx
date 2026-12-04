@@ -19,15 +19,21 @@ export function BrandMark({ className = 'size-11', dropletColor = '#5fd3c8' }: {
   );
 }
 
-export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) {
+export function ClinicBuildingIllustration({
+  variant,
+  animated = false,
+}: {
+  variant: 0 | 1 | 2;
+  animated?: boolean;
+}) {
   return (
     <svg
-      viewBox="22 8 316 126"
+      viewBox="34 10 292 122"
       aria-hidden="true"
-      className="h-auto w-full"
+      className={`h-auto w-full ${animated ? 'clinic-float' : ''}`}
       fill="none"
       stroke="#a8813f"
-      strokeWidth="1"
+      strokeWidth="1.4"
       strokeLinejoin="round"
       strokeLinecap="round"
     >
@@ -47,11 +53,12 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
           <rect x="74" y="68" width="52" height="56" fill="#fffaf1" />
           <rect x="126" y="42" width="108" height="82" fill="#fffaf1" />
           <rect x="234" y="68" width="52" height="56" fill="#fffaf1" />
+          <path d="M180 18v12M174 24h12" stroke="#11696b" strokeWidth="2.4" className={animated ? 'clinic-pulse' : ''} />
           <rect x="120" y="36" width="120" height="6" fill="#f3e9d6" />
           <rect x="70" y="62" width="56" height="6" fill="#f3e9d6" />
           <rect x="234" y="62" width="56" height="6" fill="#f3e9d6" />
           {[138, 160, 182, 204].map((x) => (
-            <g key={x}>
+            <g key={x} className={animated ? 'clinic-shimmer' : ''}>
               <rect x={x} y="52" width="14" height="16" fill="#f3e9d6" />
               <rect x={x} y="76" width="14" height="16" fill="#f3e9d6" />
             </g>
@@ -62,7 +69,7 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
               <rect x={x} y="98" width="12" height="16" fill="#f3e9d6" />
             </g>
           ))}
-          <rect x="166" y="102" width="28" height="22" fill="#f3e9d6" />
+          <rect x="166" y="102" width="28" height="22" fill="#dff1ee" />
           <path d="M180 102v22" />
         </>
       )}
@@ -72,10 +79,11 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
           <rect x="72" y="76" width="56" height="48" fill="#fffaf1" />
           <rect x="128" y="34" width="66" height="90" fill="#fffaf1" />
           <rect x="194" y="54" width="90" height="70" fill="#fffaf1" />
+          <path d="M161 12v10M156 17h10" stroke="#11696b" strokeWidth="2.4" className={animated ? 'clinic-pulse' : ''} />
           <rect x="124" y="28" width="74" height="6" fill="#f3e9d6" />
           <rect x="194" y="48" width="94" height="6" fill="#f3e9d6" />
           {[138, 156, 174].map((x) => (
-            <g key={x}>
+            <g key={x} className={animated ? 'clinic-shimmer' : ''}>
               <rect x={x} y="42" width="11" height="14" fill="#f3e9d6" />
               <rect x={x} y="64" width="11" height="14" fill="#f3e9d6" />
               <rect x={x} y="86" width="11" height="14" fill="#f3e9d6" />
@@ -89,7 +97,7 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
           ))}
           <rect x="82" y="86" width="14" height="16" fill="#f3e9d6" />
           <rect x="104" y="86" width="14" height="16" fill="#f3e9d6" />
-          <rect x="150" y="106" width="22" height="18" fill="#f3e9d6" />
+          <rect x="150" y="106" width="22" height="18" fill="#dff1ee" />
         </>
       )}
 
@@ -98,7 +106,7 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
           <rect x="66" y="58" width="84" height="66" fill="#fffaf1" />
           <rect x="150" y="34" width="60" height="90" fill="#fffaf1" />
           <rect x="210" y="52" width="82" height="72" fill="#fffaf1" />
-          <path d="M180 14v12M174 20h12" strokeWidth="2.2" />
+          <path d="M180 14v12M174 20h12" stroke="#11696b" strokeWidth="2.4" className={animated ? 'clinic-pulse' : ''} />
           <rect x="146" y="28" width="68" height="6" fill="#f3e9d6" />
           <rect x="62" y="52" width="88" height="6" fill="#f3e9d6" />
           <rect x="210" y="46" width="86" height="6" fill="#f3e9d6" />
@@ -109,7 +117,7 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
             </g>
           ))}
           {[160, 178, 194].map((x) => (
-            <g key={x}>
+            <g key={x} className={animated ? 'clinic-shimmer' : ''}>
               <rect x={x} y="44" width="10" height="14" fill="#f3e9d6" />
               <rect x={x} y="66" width="10" height="14" fill="#f3e9d6" />
             </g>
@@ -120,7 +128,7 @@ export function ClinicBuildingIllustration({ variant }: { variant: 0 | 1 | 2 }) 
               <rect x={x} y="86" width="11" height="14" fill="#f3e9d6" />
             </g>
           ))}
-          <rect x="168" y="100" width="24" height="24" fill="#f3e9d6" />
+          <rect x="168" y="100" width="24" height="24" fill="#dff1ee" />
           <path d="M180 100v24" />
         </>
       )}
